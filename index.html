@@ -1323,6 +1323,7 @@ select:disabled{opacity:.6;cursor:not-allowed}
 .tl-dev{display:flex;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--line) 22%,var(--card))}
 .tl-dev .tl-lab.dvl{display:flex;align-items:flex-start;gap:6px;padding:6px 8px 6px 46px;font-size:12px;color:var(--mut);background:color-mix(in srgb,var(--line) 22%,var(--card))}
 .tl-dev .tl-track{position:relative}
+.uver .lvs{font-size:11px}.uver .lvs.on{color:#16a34a}
 .nm.late b{color:#DC2626}
 /* v2.18: product families */
 .vwarn{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:#b45309;background:color-mix(in srgb,#f59e0b 16%,var(--card));border-radius:999px;padding:1px 7px;white-space:nowrap;vertical-align:middle}
@@ -1362,7 +1363,7 @@ select:disabled{opacity:.6;cursor:not-allowed}
 <div id="toast"></div>
 <script>
 /* App version: bump on every delivered change (major.minor.patch) and add a line to Version history in HANDOFF.md */
-const APP_VERSION='2.18.1',APP_BUILD='2026-11-30';
+const APP_VERSION='2.19.0',APP_BUILD='2026-11-30';
 /* =====================================================================
    CONFIG — paste your Supabase project URL and anon (public) key here.
    Leave blank to run in Demo mode (sample data stored on this device),
@@ -1869,7 +1870,7 @@ function umenuHTML(){
     ${tempPw()?`<button class="mi upw" data-act="gopw"><span class="upwi">🔑</span><span class="grow"><b>Set your own password</b><span class="mut">You're using a temporary password</span></span></button>`:''}
     <div class="ml">Appearance</div>${themePick()}
     ${wide()&&!document.body.classList.contains('solo')?`<div class="ml">Menu position</div>${menuPos()}`:''}
-    ${mi('tab','more','more','Settings')}${isContrib()?'':mi('tab','customers','customers','Customers')}${S.mode==='live'?mi('signout','','signout','Sign out')+`<div class="uver">Portfolium v${APP_VERSION} · ${fmt(APP_BUILD)}</div>`:''}</div>`;
+    ${mi('tab','more','more','Settings')}${isContrib()?'':mi('tab','customers','customers','Customers')}${S.mode==='live'?mi('signout','','signout','Sign out')+`<div class="uver">Portfolium v${APP_VERSION} · ${fmt(APP_BUILD)}<br><span class="lvs ${LIVE.on?'on':''}">${LIVE.on?'● Live updates on':'○ Live updates off (reload to see others\' changes)'}</span></div>`:''}</div>`;
 }
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(S.fd)return A.fdcancel();if(S.hpop)return A.hpclose();if(S.updr&&!S.stack.length)return A.upclose();if(S.hdet&&!S.stack.length)return A.hdclose();if(S.rmmenu)return A.rmmclose();if(S.stack.length&&!S.fpop&&!S.cxpop&&!S.tvpop&&!S.tvmenu&&!S.ipop&&!S.imenu){e.preventDefault();return A.back()}if($('#umenu')?.innerHTML)$('#umenu').innerHTML='';if(S.fpop)A.fpclose();if(S.ipop)A.ipclose();if(S.cxpop)A.cxclose();if(S.tvpop)A.tvpclose();if(S.tvmenu)A.tvmclose();if(S.imenu)imClose()});
 
@@ -4184,7 +4185,7 @@ async function afterLogin(){
     const{data:m,error}=await S.sb.from('members').select('role').maybeSingle();
     if(error)throw error;
     if(!m)return renderMsg('No access yet',`${S.user.email} isn't on the roadmap team list. Ask an admin to add you to roadmap.members.`);
-    S.role=m.role;if(isContrib())S.tab='ideas';await Promise.all([loadAll(),loadPrefs()]);cmpDeep();renderAll();
+    S.role=m.role;if(isContrib())S.tab='ideas';await Promise.all([loadAll(),loadPrefs()]);cmpDeep();renderAll();liveStart();
   }catch(e){renderMsg('Could not load data',errMsg(e))}
 }
 async function init(){
@@ -4197,7 +4198,7 @@ async function init(){
   }
   S.mode='demo';S.role='admin';
   const pr=new URLSearchParams(location.search).get('role');if(['contributor','viewer','editor'].includes(pr))S.role=pr;
-  await loadAll();cmpDeep();renderAll();
+  await loadAll();cmpDeep();renderAll();liveStart();
 }
 init();
 
@@ -4716,6 +4717,61 @@ function famSettings(){const F=(S.data.product_families||[]).slice().sort((a,b)=
   ${F.length?F.map(f=>{const V=famVars(f),s=byId('suppliers',f.supplier_id);return`<div class="li" data-act="edit" data-arg="product_families" data-id="${f.id}"><i class="dot" style="background:${esc(s?.color||'#999')}"></i><div class="grow"><div class="pn">${esc(f.name)}</div><div class="mut">${esc(s?.name||'')} · ${V.length} variant${V.length===1?'':'s'}${V[0]?' · default '+esc(V[0].part_number):''}</div></div></div>`}).join('')
     :'<div class="card empty">No families yet. A family shows variants of one product as a single product, e.g. ioBLOC 6 with Input, Output and Combo. Create the family here, then set "Variant of" on each product.</div>'}`}
 Object.assign(A,{famvar:id=>{const t=S.stack[S.stack.length-1];if(t&&t.type==='product'){t.id=id;t._st=0;renderSheet()}else push({type:'product',id})}});
+/* ---------- v2.19: live updates across open sessions ----------
+   Live mode: one Supabase Realtime channel listens to INSERT / UPDATE / DELETE on the roadmap tables this person can read
+   (Realtime applies the same row-level security as normal reads; needs 19_realtime.sql). Each change is merged into S.data
+   and the page is redrawn shortly after; an open form is never redrawn (a note says when someone else changed that record).
+   When the tab comes back after being hidden for 2+ minutes, or the connection comes back after a drop, everything is
+   reloaded once so no change is missed. Demo mode: other tabs of the same browser follow via the storage event. */
+const LIVE={on:false,ch:null,t:0,hidden:0,lost:false,busy:0};
+const LIVE_TABLES=()=>isContrib()?IDEA_TABLES:TABLES;
+function liveStart(){
+  if(LIVE.started)return;LIVE.started=true;
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){LIVE.hidden=Date.now();return}
+    if(LIVE.hidden&&Date.now()-LIVE.hidden>120000)liveReload();LIVE.hidden=0});
+  if(S.mode!=='live'){
+    window.addEventListener('storage',e=>{if(e.key!==Demo.key||!e.newValue)return;try{S.data={...S.data,...JSON.parse(e.newValue)}}catch(x){return}liveRender(null)});
+    return}
+  try{
+    const ch=S.sb.channel('roadmap-live');
+    ch.on('postgres_changes',{event:'*',schema:CONFIG.SCHEMA},pl=>liveApply(pl));
+    ch.subscribe(st=>{
+      if(st==='SUBSCRIBED'){const was=LIVE.lost;LIVE.on=true;LIVE.lost=false;if(was)liveReload()}
+      else if(['CHANNEL_ERROR','TIMED_OUT','CLOSED'].includes(st)){LIVE.on=false;LIVE.lost=true}});
+    LIVE.ch=ch;
+  }catch(e){console.warn('Live updates unavailable',e)}
+}
+function liveApply(pl){
+  const t=pl.table;if(!LIVE_TABLES().includes(t)||!S.data[t])return;
+  const L=S.data[t],row=pl.eventType==='DELETE'?pl.old:pl.new,id=row&&row.id;if(id==null)return;
+  const i=L.findIndex(x=>x.id===id);
+  if(pl.eventType==='DELETE'){if(i>=0)L.splice(i,1)}
+  else if(i>=0)L[i]={...L[i],...pl.new};else L.push(pl.new);
+  if(t==='products'&&S.data.product_options){const o=S.data.product_options,j=o.findIndex(x=>x.id===id);
+    if(pl.eventType==='DELETE'){if(j>=0)o.splice(j,1)}else{const v={id,part_number:pl.new.part_number,name:pl.new.name,category:pl.new.category};if(j>=0)o[j]=v;else o.push(v)}}
+  liveRender({table:t,id});
+}
+async function liveReload(){if(S.mode==='live'){try{await loadAll()}catch(e){return}}else S.data=Demo.load();liveRender(null)}
+function liveRender(ch){
+  if(ch){const top=S.stack[S.stack.length-1];
+    if(top&&top.type==='form'&&top.table===ch.table&&top.id===ch.id&&!LIVE.warned){LIVE.warned=top.id;toast('Someone else just changed this record. Close and reopen it to see their change; saving now will overwrite it.')}}
+  clearTimeout(LIVE.t);LIVE.t=setTimeout(liveDraw,350);
+}
+function liveDraw(){
+  const a=document.activeElement,typing=a&&a.matches&&a.matches('input,textarea,select')&&!a.closest('.sheet');
+  if(typing&&++LIVE.busy<20){LIVE.t=setTimeout(liveDraw,1500);return}   // wait until the person stops typing in a search box
+  LIVE.busy=0;
+  const y=window.scrollY;
+  if(S.tab==='ideas'&&typeof refreshIdeas==='function'&&$('#ilist'))refreshIdeas();else renderMain();
+  window.scrollTo(0,y);
+  const top=S.stack[S.stack.length-1];
+  if(top&&!['form','ideaform','ideavote','ideastatus','cmpsave','cmppick','setowner'].includes(top.type)){
+    const L=top.type==='product'?'products':top.type==='transition'?'transitions':top.type==='customer'?'customers':top.type==='idea'?'ideas':null;
+    if(L&&top.id&&!byId(L,top.id)){S.stack.pop();toast('This item was deleted by someone else.')}
+    renderSheet()}
+  if(!top)LIVE.warned=null;
+}
 Object.assign(A,{devfold:id=>{S.devColl=S.devColl.includes(id)?S.devColl.filter(x=>x!==id):[...S.devColl,id];saveView();refreshResults()}});
 </script>
 </body>
