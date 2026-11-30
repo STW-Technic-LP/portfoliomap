@@ -1316,6 +1316,9 @@ select:disabled{opacity:.6;cursor:not-allowed}
 /* market labels */
 .tg2.mkt{border-color:color-mix(in srgb,var(--c) 35%,var(--line));background:color-mix(in srgb,var(--c) 10%,var(--card))}
 .tg2.mkt .mkd{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
+/* the record that was just added or changed (v2.16.1) */
+@keyframes flashbg{0%,35%{background:color-mix(in srgb,#2563EB 16%,transparent)}100%{background:transparent}}
+.flash{animation:flashbg 1.6s ease-out}
 </style>
 </head>
 <body>
@@ -1324,7 +1327,7 @@ select:disabled{opacity:.6;cursor:not-allowed}
 <div id="toast"></div>
 <script>
 /* App version: bump on every delivered change (major.minor.patch) and add a line to Version history in HANDOFF.md */
-const APP_VERSION='2.16.0',APP_BUILD='2026-11-20';
+const APP_VERSION='2.16.1',APP_BUILD='2026-11-30';
 /* =====================================================================
    CONFIG — paste your Supabase project URL and anon (public) key here.
    Leave blank to run in Demo mode (sample data stored on this device),
@@ -1538,8 +1541,8 @@ const DEVK=[{k:'feature',l:'Feature',c:'#2563eb'},{k:'maintenance',l:'Maintenanc
 const DEVS=[{k:'planned',l:'Planned'},{k:'in_progress',l:'In progress'},{k:'done',l:'Done'},{k:'at_risk',l:'At risk'},{k:'cancelled',l:'Cancelled'}];
 function gantt(p){
   const items=(S.data.dev_items||[]).filter(x=>x.product_id===p.id&&x.start_date&&x.end_date);
-  const add=lk(`<button class="btn ghost sm" data-act="new" data-arg="dev_items" data-def="${esc(JSON.stringify({product_id:p.id}))}">+ Add</button>`);
-  const head=`<div class="sec"><h2>Product roadmap</h2>${add}</div>`;
+  const add=lk(`<button class="btn ghost sm" data-act="new" data-arg="dev_items" data-def="${esc(JSON.stringify({product_id:p.id}))}">+ Add entry</button>`);
+  const head=`<div class="sec"><h2>Product development roadmap</h2>${add}</div>`;
   if(!items.length)return head+`<div class="card empty" style="padding:16px">No features, maintenance or test work planned yet.${canEdit()?'<br><span class="mut">Add items like secure boot, a framework update or a validation campaign.</span>':''}</div>`;
   // time window: whole quarters covering the items, today, and at least ~12 months ahead
   const ds=items.flatMap(x=>[d(x.start_date),d(x.end_date)]);
@@ -1637,7 +1640,7 @@ const FORMS={
   {k:'price_basis',l:'Price basis (e.g. qty 100, per seat, min. 10 licenses)'},{k:'price_date',l:'Price as of',t:'date'},
   {h:'Links'},{k:'product_url',l:'Product page',t:'url'},{k:'datasheet_url',l:'Datasheet link',t:'url'},
   {h:'Notes'},{k:'notes',l:'Notes',t:'textarea'},{k:'na_sections',t:'na'}]},
- dev_items:{title:'Roadmap item',defaults:{kind:'feature',status:'planned'},fields:()=>[
+ dev_items:{title:'Development roadmap entry',defaults:{kind:'feature',status:'planned'},fields:()=>[
   {k:'product_id',l:'Product',t:'select',o:prodOpts(),req:1},{k:'kind',l:'Type',t:'select',o:DEVK.map(k=>[k.k,k.l]),req:1},
   {k:'title',l:'Title (e.g. Secure boot, new framework)',req:1},
   {row2:[{k:'start_date',l:'Start',t:'date',req:1},{k:'end_date',l:'End',t:'date',req:1}]},
@@ -1801,6 +1804,8 @@ function renderMain(){
   const act=titleActions();
   m.innerHTML=`<div class="ptitle"><div><h1>${TITLES[S.tab]}</h1><p>${SUBS[S.tab]||''}</p></div>${act?`<div class="pact">${act}</div>`:''}</div>`+({roadmap:viewRoadmap,ideas:viewIdeas,products:viewProducts,compare:viewCompare,transitions:viewTransitions,customers:viewCustomers,more:viewMore})[S.tab]();
   restoreTl();
+  if(S.updr&&S.tab==='roadmap')renderUp();
+  flashNew();
 }
 /* user menu (initials, top right): settings, customers, menu position, sign out */
 const menuPos=()=>`<div class="segc vsw" style="min-width:0"><button class="${S.nav!=='left'?'on':''}" data-act="navpos" data-arg="top">Menu on top</button><button class="${S.nav==='left'?'on':''}" data-act="navpos" data-arg="left">Menu on the left</button></div>`;
@@ -2446,9 +2451,13 @@ function sheetParts(r){
   right=right.replace(/<button([^>]*?)class="btn ghost"([^>]*)>Edit<\/button>/g,`<button$1class="btn tb sedit"$2>${ic(ICO_PEN)}Edit</button>`);
   return{body,right,foot};
 }
+// briefly highlight the record that was just added or changed (S.flash = its id), wherever it shows
+function flashNew(){const id=S.flash;if(!id)return;requestAnimationFrame(()=>{document.querySelectorAll(`[data-id="${CSS.escape(id)}"]`).forEach(x=>{x.classList.remove('flash');void x.offsetWidth;x.classList.add('flash')})});clearTimeout(S._flt);S._flt=setTimeout(()=>{S.flash=null},400)}
 function renderSheet(){
   const el=$('#sheet');
-  if(!S.stack.length){el.innerHTML='';document.body.classList.remove('noscroll');S.sheetOpen=false;return}
+  // remember where the dialog was scrolled, so returning to it (or redrawing it after a save) keeps the place
+  const ob=el.querySelector('.sheet-b');if(ob&&S._shTop)S._shTop._st=ob.scrollTop;
+  if(!S.stack.length){el.innerHTML='';document.body.classList.remove('noscroll');S.sheetOpen=false;S._shTop=null;const ud=$('#updr');if(ud)ud.style.display='';return}
   const top=S.stack[S.stack.length-1],r=SHEETS[top.type](top);
   if(!r){S.stack.pop();return renderSheet()}
   const anim=S.sheetOpen?'':'anim';S.sheetOpen=true;
@@ -2456,6 +2465,9 @@ function renderSheet(){
   const {body,right,foot}=sheetParts(r);
   el.innerHTML=`<div class="sheet-bg ${anim}" ${form?'':'data-act="closeall"'}></div><div class="sheet ${sz} ${anim} ${foot?'hasf':''}" role="dialog" aria-modal="true" aria-label="${esc(r.title)}"><div class="sheet-h">${S.stack.length>1?'<button class="btn ghost bk" data-act="back">‹ Back</button>':''}<h3>${esc(r.title)}</h3><div class="shr">${right}<button class="xbtn" data-act="closeall" aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div><div class="sheet-b">${body}</div>${foot}</div>`;
   document.body.classList.add('noscroll');
+  const nb=el.querySelector('.sheet-b');if(nb&&top._st)nb.scrollTop=top._st;S._shTop=top;
+  const ud=$('#updr');if(ud)ud.style.display='none';
+  flashNew();
 }
 const chipsKV=(l,a)=>`<div style="grid-column:1/-1"><span>${l}</span>${(a||[]).length?`<div class="chips wrap" style="margin-top:4px">${a.map(x=>`<span class="chip on" style="font-size:12.5px;padding:4px 10px">${esc(x)}</span>`).join('')}</div>`:'<b>—</b>'}</div>`;
 const kvItem=(l,v,sub)=>`<div><span>${l}</span><b>${v||'—'}</b>${sub?`<small>${sub}</small>`:''}</div>`;
@@ -2508,7 +2520,7 @@ const SHEETS={
    <div class="sec"><h2>Customers using it</h2>${lk(`<button class="btn ghost sm" data-act="new" data-arg="customer_products" data-def="${esc(JSON.stringify({product_id:p.id,transition_id:out[0]?.id||null}))}">+ Add</button>`)}</div>
    ${cps.length?cps.map(c=>`<div class="li" data-act="customer" data-id="${c.customer_id}"><div class="grow"><div class="pn">${esc(byId('customers',c.customer_id)?.name)}</div><div class="mut">${c.annual_volume?c.annual_volume.toLocaleString()+'/yr · ':''}${c.transition_id?'→ '+esc(pnOf(byId('transitions',c.transition_id)?.to_product_id)):'No migration set'}</div></div>${migBadge(c.transition_status)}</div>`).join(''):'<div class="card empty" style="padding:16px">No customers linked.</div>'}
    ${productIdeas(p)}
-   <div class="sec"><h2>History & notices</h2>${lk(`<button class="btn ghost sm" data-act="new" data-arg="events" data-def="${esc(JSON.stringify({product_id:p.id,supplier_id:p.supplier_id}))}">+ Add</button>`)}</div>
+   <div class="sec"><h2>Product lifecycle events</h2>${lk(`<button class="btn ghost sm" data-act="new" data-arg="events" data-def="${esc(JSON.stringify({product_id:p.id,supplier_id:p.supplier_id}))}">+ Add</button>`)}</div>
    ${evs.length?`<div class="card">${evs.map(x=>`<div class="ev" data-act="edit" data-arg="events" data-id="${x.id}"><div class="dt">${fmtMY(x.event_date)}</div><div class="grow"><b>${esc(x.title)}</b>${x.details?`<div class="mut">${esc(x.details)}</div>`:''}</div></div>`).join('')}</div>`:'<div class="card empty" style="padding:16px">No events logged.</div>'}</div></div>`};
  },
  transition(e){
@@ -2634,7 +2646,7 @@ document.addEventListener('change',async e=>{
   if(t.dataset.change==='det'){S.det[t.dataset.arg]=t.checked;LW=calcLW();S.refit=true;refreshResults();return}
   if(t.dataset.change==='cmpopt'){S.cmp[t.dataset.arg]=t.checked;refreshCompare();return}
   if(t.dataset.change==='cxpf'&&S.cxp){const k=t.dataset.arg;S.cxp[k]=k==='same'?t.checked:t.value;t.classList.toggle('on',!!S.cxp[k]);t.closest('.cxsame')?.classList.toggle('on',t.checked);cxpUpd();return}
-  if(t.dataset.change==='mig'){try{await save('customer_products',{id:t.dataset.id,transition_status:t.value});t.style.borderLeftColor=MIGC[t.value];toast('Status updated');renderMain()}catch(err){toast(errMsg(err))}}
+  if(t.dataset.change==='mig'){try{await save('customer_products',{id:t.dataset.id,transition_status:t.value});t.style.borderLeftColor=MIGC[t.value];toast('Status updated');renderMain();renderSheet()}catch(err){toast(errMsg(err))}}
 });
 document.addEventListener('input',e=>{if(e.target.id==='q'){S.F.q=e.target.value;clearTimeout(refreshResults.t);refreshResults.t=setTimeout(refreshResults,120)}});
 /* ---------- Compare tab ---------- */
@@ -4064,7 +4076,7 @@ document.addEventListener('submit',async e=>{
     if(top.table==='transitions'&&o.from_product_id===o.to_product_id)return toast('From and To must be different products.');
     if(top.id)o.id=top.id;
     const oldMarket=top.table==='markets'&&top.id?byId('markets',top.id)?.name:null;
-    try{const saved=await save(top.table,o);
+    try{const saved=await save(top.table,o);S.flash=saved?.id||null;
       if(top.fromIdea&&saved?.id){await ideaSave('idea_links',{idea_id:top.fromIdea,kind:'dev_item',target_id:saved.id},['link',{kind:'dev_item'}]);
         if(['new','under_review','needs_info'].includes(ideaById(top.fromIdea)?.status))await setStatus(top.fromIdea,'accepted')}
       if(oldMarket&&o.name&&oldMarket!==o.name)await renameMarket(oldMarket,o.name);
@@ -4183,6 +4195,7 @@ function renderHpop(){
 /* "Next 12 months" side panel (was a section under the timeline) */
 function renderUp(){
   const el=$('#updr');if(!el)return;if(!S.updr){el.innerHTML='';return}
+  el.style.display=S.stack.length?'none':'';
   const up=upcoming(12,new Set(filtered().map(p=>p.id)));
   el.innerHTML=`<div class="drw-bg" data-act="upclose"></div><aside class="drw" role="dialog" aria-label="Next 12 months"><div class="drwh"><div class="grow"><h3>Next 12 months</h3><span class="mut">${up.length} date${up.length===1?'':'s'} and event${up.length===1?'':'s'} · follows the current search and filters</span></div>
     ${lk(`<button class="btn sm" data-act="new" data-arg="events">+ Event</button>`)}<button class="xbtn" data-act="upclose" aria-label="Close">${ic('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div>
@@ -4375,7 +4388,7 @@ document.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey||e.defaultPrevente
 addEventListener('scroll',stickHeads,{passive:true});addEventListener('resize',()=>{stickHeads();cxHS()});
 new MutationObserver(()=>requestAnimationFrame(()=>{stickHeads();cxHS()})).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
 // an item or "+ Event" in the Upcoming panel opens a dialog: close the panel first so the dialog is on top
-document.addEventListener('click',e=>{const a=e.target.closest?.('.drwb [data-act], .drwh [data-act=new]');if(a&&S.updr)setTimeout(()=>{S.updr=false;renderUp()},0)},true);
+// (v2.16.1) a dialog opened from the Upcoming panel no longer closes it: the panel hides while the dialog is open and comes back with the list up to date
 /* ---------- v2.12: shared filter drawer (Portfolio, Products, Transitions, Ideas) ----------
    Each page gives an adapter: its groups, the items, a pass test, and how to apply.
    The drawer edits a draft copy; nothing changes on the page until "Show n …". ×, Esc and a click outside discard the draft. */
