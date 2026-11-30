@@ -1319,6 +1319,25 @@ select:disabled{opacity:.6;cursor:not-allowed}
 /* the record that was just added or changed (v2.16.1) */
 @keyframes flashbg{0%,35%{background:color-mix(in srgb,#2563EB 16%,transparent)}100%{background:transparent}}
 .flash{animation:flashbg 1.6s ease-out}
+/* development roadmap lanes on the Portfolio timeline (v2.17) */
+.tl-dev{display:flex;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--line) 22%,var(--card))}
+.tl-dev .tl-lab.dvl{display:flex;align-items:flex-start;gap:6px;padding:6px 8px 6px 46px;font-size:12px;color:var(--mut);background:color-mix(in srgb,var(--line) 22%,var(--card))}
+.tl-dev .tl-track{position:relative}
+.dvf{border:0;background:none;padding:2px;cursor:pointer;color:var(--mut);display:inline-flex}
+.dvn{padding-top:2px;white-space:nowrap}
+.dva{margin-left:auto;padding:0 6px;font-size:11.5px}
+.dvl>.dvf,.dvl>.dvn,.dvl>.dva{height:22px;line-height:22px;padding-top:0;padding-bottom:0;align-items:center}
+.lgg{display:inline-flex;align-items:center;gap:8px 16px;white-space:nowrap}
+.lgfix.lgwrap{flex-wrap:wrap;white-space:normal}.lgfix.lgwrap .lg{white-space:nowrap}
+.dvb{position:absolute;height:20px;border-radius:5px;font-size:11.5px;font-weight:600;line-height:20px;padding:0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;box-sizing:border-box}
+.dvb.st-in_progress,.dvb.st-at_risk{background:var(--c);color:#fff}
+.dvb.st-planned{background:color-mix(in srgb,var(--c) 18%,var(--card));color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--c)}
+.dvb.st-done{background:color-mix(in srgb,var(--c) 35%,var(--card));color:var(--ink);opacity:.7}
+.dvb:hover{filter:brightness(1.06);box-shadow:0 2px 8px rgba(20,25,35,.18)}
+.dvr{position:absolute;right:5px;top:6px;width:8px;height:8px;border-radius:50%;background:#DC2626;box-shadow:0 0 0 2px #fff}
+.dvb.st-at_risk{padding-right:18px}
+.dvt{position:absolute;top:9px;height:4px;border-radius:2px;opacity:.8}
+.dvnone{position:absolute;left:10px;top:6px;font-size:11.5px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -1327,7 +1346,7 @@ select:disabled{opacity:.6;cursor:not-allowed}
 <div id="toast"></div>
 <script>
 /* App version: bump on every delivered change (major.minor.patch) and add a line to Version history in HANDOFF.md */
-const APP_VERSION='2.16.1',APP_BUILD='2026-11-30';
+const APP_VERSION='2.17.0',APP_BUILD='2026-11-30';
 /* =====================================================================
    CONFIG — paste your Supabase project URL and anon (public) key here.
    Leave blank to run in Demo mode (sample data stored on this device),
@@ -1375,7 +1394,7 @@ try{const v=JSON.parse(localStorage.getItem('rm_view')||'null');if(v){Object.ass
 {const c=S.cmp;if(!Array.isArray(c.ids)){const o=c.sel&&c.cat&&c.sel[c.cat];c.ids=Array.isArray(o)?o.slice():[]}delete c.sel;delete c.cat;if(!c.sec)c.sec='overview';if(c.saved===undefined)c.saved=null}
 if(S.iv.view!=='board')S.iv.view='table';if(!['all','new','eval','approved','roadmap','declined'].includes(S.iv.st))S.iv.st='all';if(!S.iv.dir)S.iv.dir=1;
 ['cat','lab','prio'].forEach(k=>{if(!Array.isArray(S.iv[k]))S.iv[k]=[]});if(!['updated','new','prio','value','volume','title','cat','status'].includes(S.iv.sort)){S.iv.sort='updated';S.iv.dir=1}delete S.iv.grp;delete S.iv.type;
-function saveView(){try{localStorage.setItem('rm_view',JSON.stringify({F:S.F,group:S.f.group,mw:S.mw,sideCol:!!S.sideCol,cmp:S.cmp,rmView:S.rmView,pView:S.pView,det:S.det,hz:S.hz,coll:S.coll,lsort:S.lsort,incOnly:S.incOnly,pgroup:S.pgroup,cov:S.cov,iv:{...S.iv,q:''},tv:{...S.tv,q:''},lpp:S.lpp,tsort:S.tsort,psort:S.psort,pdir:S.pdir,ppp:S.ppp,tvpp:S.tvpp,g2:1}))}catch(e){}}
+function saveView(){try{localStorage.setItem('rm_view',JSON.stringify({devColl:S.devColl||[],F:S.F,group:S.f.group,mw:S.mw,sideCol:!!S.sideCol,cmp:S.cmp,rmView:S.rmView,pView:S.pView,det:S.det,hz:S.hz,coll:S.coll,lsort:S.lsort,incOnly:S.incOnly,pgroup:S.pgroup,cov:S.cov,iv:{...S.iv,q:''},tv:{...S.tv,q:''},lpp:S.lpp,tsort:S.tsort,psort:S.psort,pdir:S.pdir,ppp:S.ppp,tvpp:S.tvpp,g2:1}))}catch(e){}}
 TABLES.forEach(t=>S.data[t]=[]);
 
 /* ---------- helpers ---------- */
@@ -1427,9 +1446,18 @@ function errMsg(e){let m=e?.message||String(e);if(/na_sections|pricing_model|bil
 /* ---------- data layer (Supabase or local demo) ---------- */
 function cfg(){let s={};try{s=JSON.parse(localStorage.getItem('rm_cfg')||'{}')}catch(e){}return{url:CONFIG.SUPABASE_URL||s.url||'',key:CONFIG.SUPABASE_ANON_KEY||s.key||'',hard:!!CONFIG.SUPABASE_URL}}
 const Demo={key:'rm_demo_v1',
-  load(){let x=null;try{x=JSON.parse(localStorage.getItem(this.key))}catch(e){}if(!x){x=seed();this.save(x)}if(!x.ideas){x.customers=x.customers||[];seedIdeas(x);this.save(x)}if(!x.pn_seeded){seedPNs(x);x.pn_seeded=true;this.save(x)}TABLES.forEach(t=>x[t]=x[t]||[]);if(!x.cmp_seeded){seedCmp(x);x.cmp_seeded=true;this.save(x)}return x},
+  load(){let x=null;try{x=JSON.parse(localStorage.getItem(this.key))}catch(e){}if(!x){x=seed();this.save(x)}if(!x.ideas){x.customers=x.customers||[];seedIdeas(x);this.save(x)}if(!x.pn_seeded){seedPNs(x);x.pn_seeded=true;this.save(x)}TABLES.forEach(t=>x[t]=x[t]||[]);if(!x.cmp_seeded){seedCmp(x);x.cmp_seeded=true;this.save(x)}if(!x.dev_seeded){seedDev(x);x.dev_seeded=true;this.save(x)}return x},
   save(x){try{localStorage.setItem(this.key,JSON.stringify(x))}catch(e){}}};
 // one shared comparison from a colleague, so demo users see how saved and shared comparisons work
+// sample development roadmap entries (v2.17) for the demo controllers and the gateway
+function seedDev(x){
+  const by=pn=>x.products.find(p=>p.part_number===pn),now=new Date(),iso=(m,dd=1)=>{const t=new Date(now.getFullYear(),now.getMonth()+m,dd);return t.toISOString().slice(0,10)};
+  const add=(pn,kind,title,a,b,status)=>{const p=by(pn);if(p)x.dev_items.push({id:uid(),product_id:p.id,kind,title,start_date:iso(a),end_date:iso(b,0),status,created_at:now.toISOString(),updated_at:now.toISOString()})};
+  x.dev_items=x.dev_items||[];
+  add('C-200','maintenance','Last firmware maintenance release',-2,2,'in_progress');add('C-200','test','EMC re-test for LTB lot',1,3,'planned');
+  add('C-300','feature','Secure boot',-3,2,'in_progress');add('C-300','feature','CODESYS V3.5 SP20 support',1,5,'planned');add('C-300','test','Validation campaign (E1 mark)',3,6,'at_risk');add('C-300','maintenance','Bootloader update',-6,-3,'done');add('C-300','feature','CAN FD option',5,10,'planned');add('C-300','feature','Old web UI',-1,1,'cancelled');
+  add('C-400S','feature','logi.CAD 3 runtime port',0,6,'in_progress');add('C-400S','test','Pilot customer field test',6,9,'planned');
+}
 function seedCmp(x){
   const c=x.products.filter(p=>p.category==='controller'&&!['rejected'].includes(p.lifecycle)).sort((a,b)=>a.part_number.localeCompare(b.part_number)).slice(0,3);
   if(c.length<2)return;const now=new Date().toISOString();
@@ -1939,7 +1967,8 @@ function portfolioOpts(){
   if(S.rmView==='coverage')return`<div class="popts"><span class="mut cvhint">Rows: categories · columns: markets</span></div>`;
   return`<div class="popts"><span class="hsp"></span>${wide()&&tl?`<span class="swg"><span class="mut">Show</span>
     <label class="sw sm"><input type="checkbox" data-change="det" data-arg="sup" ${S.det.sup?'checked':''}><i></i>Supplier</label>
-    <label class="sw sm"><input type="checkbox" data-change="det" data-arg="mkt" ${S.det.mkt?'checked':''}><i></i>Market</label></span>`:''}
+    <label class="sw sm"><input type="checkbox" data-change="det" data-arg="mkt" ${S.det.mkt?'checked':''}><i></i>Market</label>
+    <label class="sw sm" title="Show each product's development roadmap under its lifecycle bar"><input type="checkbox" data-change="det" data-arg="dev" ${S.det.dev?'checked':''}><i></i>Dev roadmap</label></span>`:''}
     ${hl?'':`<label class="sel">Group by <select id="grp">${GROUPS.map(([k,l])=>`<option value="${k}" ${S.f.group===k?'selected':''}>${l}</option>`).join('')}</select></label>`}
     ${tl||hl?`<label class="sel">Time range <select id="hz">${HZ.map(([k,l])=>`<option value="${k}" ${S.hz===k?'selected':''}>${l}</option>`).join('')}${S.hz==='custom'?'<option value="custom" selected>Custom zoom</option>':''}</select></label>`:''}</div>`;
 }
@@ -2253,8 +2282,8 @@ function timelineSection(ps,ids){
   const hat=c=>`background:repeating-linear-gradient(135deg,${c}55 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1.5px ${c}`;
   const lg=(st,l,s)=>`<span class="lg" title="${s}"><i style="${st}"></i><span>${l}</span></span>`;
   return`${timeline(ps)}
-  <div class="legend lgfix"><b>Lifecycle:</b>${lg(hat(LC.development.c),'Development','Building &amp; testing')}${lg(hat(LC.evaluating.c),'Evaluation','Assessing, onboarding')}${lg('background:'+LC.active.c,'Active','In market')}${lg('background:'+LC.nrnd.c,'Phasing out','Planned replacement')}${lg('background:'+LC.ltb.c,'Last-time buy','Final purchase window')}${lg('background:'+LC.active.c+';opacity:.22','No dates yet','Current status only')}
-    <span class="lsep"></span><b>Milestones:</b><span class="lg"><i class="dm"></i>Release</span><span class="lg"><i class="dm eol"></i>EOL</span><span class="lg"><i class="dm ev"></i>Event</span><span class="lg" style="color:var(--acc);font-weight:600">→ Successor</span>
+  <div class="legend lgfix${S.det.dev&&wide()?' lgwrap':''}"><b>Lifecycle:</b>${lg(hat(LC.development.c),'Development','Building &amp; testing')}${lg(hat(LC.evaluating.c),'Evaluation','Assessing, onboarding')}${lg('background:'+LC.active.c,'Active','In market')}${lg('background:'+LC.nrnd.c,'Phasing out','Planned replacement')}${lg('background:'+LC.ltb.c,'Last-time buy','Final purchase window')}${lg('background:'+LC.active.c+';opacity:.22','No dates yet','Current status only')}
+    <span class="lsep"></span><b>Milestones:</b><span class="lg"><i class="dm"></i>Release</span><span class="lg"><i class="dm eol"></i>EOL</span><span class="lg"><i class="dm ev"></i>Event</span><span class="lg" style="color:var(--acc);font-weight:600">→ Successor</span>${S.det.dev&&wide()?`<span class="lsep"></span><span class="lgg"><b>Development:</b>${DEVK.map(k=>`<span class="lg"><i style="background:${k.c}"></i>${k.l}</span>`).join('')}</span>`:''}
     <span class="ztip">${'ontouchstart' in window?'Pinch to zoom':'Ctrl/⌘ + scroll to zoom'}</span></div>
 `;
 }
@@ -2316,7 +2345,7 @@ function timelineInner(products){
   const none=S.f.group==='none';
   g.keys.forEach(k=>{const L=g.map.get(k).sort((a,b)=>S.tsort*String(a.part_number).localeCompare(String(b.part_number),undefined,{numeric:true})),c=!none&&S.coll.includes(k);
     if(!none)body+=`<div class="tl-grp" data-act="grptog" data-arg="${esc(k)}"><div class="tl-glab"><i class="chev ${c?'':'open'}"></i>${esc(k)} <span>(${L.length})</span></div></div>`;
-    if(!c)L.forEach(p=>body+=tlRow(p,X,W,grid))});
+    if(!c)L.forEach(p=>body+=tlRow(p,X,W,grid)+devLane(p,X,W,grid))});
   return`<div class="tl-in" style="width:${LW+W}px"><div class="tl-head"><div class="tl-corner"><div class="tcn"><b class="tsort" data-act="tsort" title="Sort by product name">Product (${products.length}) <span>${S.tsort>0?'↑':'↓'}</span></b><span class="tl-yl"></span></div>${wide()?'<b class="tcl">Lifecycle</b><span class="tcm"></span>':''}</div><div class="tl-years" style="width:${W}px">${head}</div></div>${body}<div class="tl-today" style="left:${LW+tx}px"></div></div>`;
 }
 function tlRow(p,X,W,grid){
@@ -4520,7 +4549,7 @@ function rmRenderMenu(){
   const el=$('#rmmenu');if(!el)return;const p=S.rmmenu&&byId('products',S.rmmenu);if(!p){S.rmmenu=null;el.innerHTML='';return}
   const mi=(act,l,extra='')=>`<button class="mi" data-act="${act}" ${extra}>${l}</button>`,ed=canEdit();
   el.innerHTML=`<div class="umenu-bg" data-act="rmmclose"></div><div class="umenu cxmenu">`+mi('rmm_open','Open product',`data-id="${p.id}"`)+
-    (ed?mi('rmm_edit','Edit product',`data-id="${p.id}"`)+mi('rmm_event','Add event',`data-id="${p.id}"`):'')+
+    (ed?mi('rmm_edit','Edit product',`data-id="${p.id}"`)+mi('rmm_event','Add event',`data-id="${p.id}"`)+mi('rmm_dev','Add development entry',`data-id="${p.id}"`):'')+
     mi('rmm_cmp',S.cmp.ids.includes(p.id)?'Open in Compare':'Add to Compare',`data-id="${p.id}"`)+`</div>`;
   const m=el.querySelector('.cxmenu'),b=document.querySelector(`.rmm[data-id="${CSS.escape(p.id)}"]`);
   if(b){const r=b.getBoundingClientRect();const top=r.bottom+4+m.offsetHeight>innerHeight-8?r.top-4-m.offsetHeight:r.bottom+4;m.style.top=top+'px';m.style.right='auto';m.style.left=Math.max(12,Math.min(r.right-m.offsetWidth,innerWidth-m.offsetWidth-12))+'px'}
@@ -4551,10 +4580,38 @@ Object.assign(A,{
  rmmclose:rmClose,
  rmm_open:id=>{rmClose();push({type:'product',id})},
  rmm_edit:id=>{rmClose();push({type:'form',table:'products',id})},
+ rmm_dev:id=>{rmClose();push({type:'form',table:'dev_items',defaults:{product_id:id,kind:'feature',status:'planned'}})},
  rmm_event:id=>{rmClose();const p=byId('products',id);push({type:'form',table:'events',defaults:{product_id:id,supplier_id:p?.supplier_id||null}})},
  rmm_cmp:id=>{rmClose();A.cmpgo(id)},
  phclr:()=>{const b=$('#frm [name=photo]');if(!b)return;b.value='';const cat=$('#frm [name=category]')?.value||'other';$('#phprev').innerHTML=catIc({category:cat,part_number:''},'lg');$('#frm [data-act=phclr]')?.setAttribute('hidden','')}
 });
+
+/* ---------- v2.17: product development roadmap lanes under each product on the Portfolio timeline ----------
+   Shown when the "Dev roadmap" switch is on (S.det.dev, wide screens). Entries share the lifecycle chart's time axis,
+   are packed into as few lines as possible, coloured by type (DEVK) and styled by status; cancelled entries are hidden.
+   A product without entries gets no lane. S.devColl holds the products whose lane is folded. */
+S.devColl=S.devColl||[];
+try{const v=JSON.parse(localStorage.getItem('rm_view')||'null');if(v&&Array.isArray(v.devColl))S.devColl=v.devColl}catch(e){}
+const DEVST={planned:'Planned',in_progress:'In progress',done:'Done',at_risk:'At risk'};
+function devLane(p,X,W,grid){
+  if(!S.det.dev||!wide())return'';
+  const items=(S.data.dev_items||[]).filter(x=>x.product_id===p.id&&x.status!=='cancelled'&&x.start_date&&x.end_date)
+    .map(x=>{const x0=X(d(x.start_date)),x1=X(new Date(d(x.end_date).getTime()+864e5));return{x,x0,x1:Math.max(x1,x0+6)}})
+    .filter(o=>!(o.x1<=0||o.x0>=W)).sort((a,b)=>a.x0-b.x0||b.x1-a.x1);
+  const all=(S.data.dev_items||[]).filter(x=>x.product_id===p.id&&x.status!=='cancelled').length;
+  if(!all)return'';
+  const fold=S.devColl.includes(p.id),ed=canEdit();
+  // pack: each entry goes on the first line where it does not overlap (4 px gap)
+  const ends=[];items.forEach(o=>{let l=ends.findIndex(e=>e+4<=o.x0);if(l<0){l=ends.length;ends.push(0)}ends[l]=o.x1;o.l=l});
+  const LH=24,lines=Math.max(1,ends.length),h=fold?22:lines*LH+10;
+  const bars=items.map(o=>{const k=DEVK.find(z=>z.k===o.x.kind)||DEVK[0],st=o.x.status||'planned',w=Math.max(6,Math.min(W,o.x1)-Math.max(0,o.x0));
+    const tip=`${o.x.title} · ${k.l} · ${fmt(o.x.start_date)} – ${fmt(o.x.end_date)} · ${DEVST[st]||st}`;
+    if(fold)return`<i class="dvt" style="left:${Math.max(0,o.x0)}px;width:${w}px;background:${k.c}" title="${esc(tip)}"></i>`;
+    return`<div class="dvb st-${st}" style="left:${Math.max(0,o.x0)}px;width:${w}px;top:${5+o.l*LH}px;--c:${k.c}" title="${esc(tip)}" data-act="${ed?'edit':'product'}" ${ed?'data-arg="dev_items"':''} data-id="${ed?o.x.id:p.id}">${st==='done'?'✓ ':''}${esc(o.x.title)}${st==='at_risk'?'<i class="dvr"></i>':''}</div>`}).join('');
+  return`<div class="tl-dev${fold?' fold':''}" style="min-height:${h}px"><div class="tl-lab dvl"><button class="dvf" data-act="devfold" data-id="${p.id}" aria-label="${fold?'Show':'Hide'} development entries"><i class="chev ${fold?'':'open'}"></i></button><span class="dvn">Development · ${all} entr${all===1?'y':'ies'}</span>${ed?`<button class="btn ghost sm dva" data-act="rmm_dev" data-id="${p.id}">+ Add entry</button>`:''}</div>
+    <div class="tl-track" style="width:${W}px;${grid}">${bars||(fold?'':`<span class="dvnone">No entries in this time range</span>`)}</div></div>`;
+}
+Object.assign(A,{devfold:id=>{S.devColl=S.devColl.includes(id)?S.devColl.filter(x=>x!==id):[...S.devColl,id];saveView();refreshResults()}});
 </script>
 </body>
 </html>
