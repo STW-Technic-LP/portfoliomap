@@ -1323,6 +1323,13 @@ select:disabled{opacity:.6;cursor:not-allowed}
 .tl-dev{display:flex;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--line) 22%,var(--card))}
 .tl-dev .tl-lab.dvl{display:flex;align-items:flex-start;gap:6px;padding:6px 8px 6px 46px;font-size:12px;color:var(--mut);background:color-mix(in srgb,var(--line) 22%,var(--card))}
 .tl-dev .tl-track{position:relative}
+/* v2.18: product families */
+.vwarn{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:#b45309;background:color-mix(in srgb,#f59e0b 16%,var(--card));border-radius:999px;padding:1px 7px;white-space:nowrap;vertical-align:middle}
+.fambar{border:1px solid var(--line);background:color-mix(in srgb,var(--chip) 60%,var(--card));border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.fbh{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.fbh .btn{margin-left:auto}
+.fvch{margin-top:8px}.fvch .chip small{font-weight:500;opacity:.75}
+.fvch .chip.on{background:color-mix(in srgb,var(--pri) 12%,var(--card));color:var(--pri);border-color:var(--pri)}
+@media (prefers-color-scheme:dark){.vwarn{color:#fbbf24;background:color-mix(in srgb,#f59e0b 22%,var(--card))}}
 /* v2.17.2: the lane looks pressed in under its product row (shadow cast by the row above, faint edge below) */
 .tl-dev>.tl-lab,.tl-dev>.tl-track{box-shadow:inset 0 9px 9px -6px rgba(15,23,42,.22),inset 0 -3px 4px -3px rgba(15,23,42,.08)}
 @media (prefers-color-scheme:dark){.tl-dev>.tl-lab,.tl-dev>.tl-track{box-shadow:inset 0 8px 9px -6px rgba(0,0,0,.6),inset 0 -3px 4px -3px rgba(0,0,0,.35)}}
@@ -1354,7 +1361,7 @@ select:disabled{opacity:.6;cursor:not-allowed}
 <div id="toast"></div>
 <script>
 /* App version: bump on every delivered change (major.minor.patch) and add a line to Version history in HANDOFF.md */
-const APP_VERSION='2.17.2',APP_BUILD='2026-11-30';
+const APP_VERSION='2.18.0',APP_BUILD='2026-11-30';
 /* =====================================================================
    CONFIG — paste your Supabase project URL and anon (public) key here.
    Leave blank to run in Demo mode (sample data stored on this device),
@@ -1382,8 +1389,8 @@ const MIGC={not_started:'#94a3b8',notified:'#0ea5e9',evaluating:'#8b5cf6',sampli
 const EVK=[['announcement','Supplier announcement'],['pcn','PCN / change notice'],['release','Release'],['nrnd','NRND'],['ltb','Last-time buy'],['eol','End of life'],['milestone','Milestone'],['note','Note']];
 const EVC={milestone:'#2563eb',announcement:'#0ea5e9',pcn:'#8b5cf6',release:'#16a34a',nrnd:'#d97706',ltb:'#ea580c',eol:'#dc2626',note:'#64748b'};
 const IDEA_TABLES=['ideas','idea_links','idea_comments','idea_attachments','idea_votes','idea_activity','idea_watchers'];
-const TABLES=['suppliers','markets','products','transitions','customers','customer_products','events','part_numbers','dev_items',...IDEA_TABLES,'comparisons'];
-const OPTIONAL=['part_numbers','dev_items',...IDEA_TABLES,'comparisons']; // added in schema upgrade v2 — app still loads if it hasn't been run
+const TABLES=['suppliers','markets','products','product_families','transitions','customers','customer_products','events','part_numbers','dev_items',...IDEA_TABLES,'comparisons'];
+const OPTIONAL=['part_numbers','dev_items','product_families',...IDEA_TABLES,'comparisons']; // added in schema upgrade v2 — app still loads if it hasn't been run
 const WIDEQ='(min-width:900px), (orientation:landscape) and (min-width:700px)';
 const wide=()=>matchMedia(WIDEQ).matches;
 let LW=118;                       // label column width (wider on desktop)
@@ -1449,12 +1456,12 @@ function needsMig(cp){
   return ['nrnd','ltb','eol'].includes(phase(p))||!!cp.transition_id;
 }
 function toast(msg){const t=$('#toast');t.innerHTML=`<div class="toast">${esc(msg)}</div>`;clearTimeout(toast.h);toast.h=setTimeout(()=>t.innerHTML='',2600)}
-function errMsg(e){let m=e?.message||String(e);if(/na_sections|pricing_model|billing_period|renewal_price|products_category_check|size_basis_check/i.test(m))return'The database needs 11_na_service_pricing.sql before this can be saved (Not applicable sections, pricing model, the Service category or a one-time idea value).';if(/'(owner|progress)' column|column .*(owner|progress)/i.test(m)&&!/ideas/i.test(m))return'The database needs 10_owner_progress.sql before owners and progress can be saved.';if(/'photo' column|column .*photo/i.test(m))return'The database needs 09_product_photos.sql before photos can be saved.';if(/schema/i.test(m)&&/must be one of|not exposed|Invalid schema/i.test(m))m+=' — add "roadmap" to Exposed schemas in Supabase API settings.';return m}
+function errMsg(e){let m=e?.message||String(e);if(/family_id|product_families|default_product_id/i.test(m))return'The database needs 16_product_families.sql before product families can be saved.';if(/na_sections|pricing_model|billing_period|renewal_price|products_category_check|size_basis_check/i.test(m))return'The database needs 11_na_service_pricing.sql before this can be saved (Not applicable sections, pricing model, the Service category or a one-time idea value).';if(/'(owner|progress)' column|column .*(owner|progress)/i.test(m)&&!/ideas/i.test(m))return'The database needs 10_owner_progress.sql before owners and progress can be saved.';if(/'photo' column|column .*photo/i.test(m))return'The database needs 09_product_photos.sql before photos can be saved.';if(/schema/i.test(m)&&/must be one of|not exposed|Invalid schema/i.test(m))m+=' — add "roadmap" to Exposed schemas in Supabase API settings.';return m}
 
 /* ---------- data layer (Supabase or local demo) ---------- */
 function cfg(){let s={};try{s=JSON.parse(localStorage.getItem('rm_cfg')||'{}')}catch(e){}return{url:CONFIG.SUPABASE_URL||s.url||'',key:CONFIG.SUPABASE_ANON_KEY||s.key||'',hard:!!CONFIG.SUPABASE_URL}}
 const Demo={key:'rm_demo_v1',
-  load(){let x=null;try{x=JSON.parse(localStorage.getItem(this.key))}catch(e){}if(!x){x=seed();this.save(x)}if(!x.ideas){x.customers=x.customers||[];seedIdeas(x);this.save(x)}if(!x.pn_seeded){seedPNs(x);x.pn_seeded=true;this.save(x)}TABLES.forEach(t=>x[t]=x[t]||[]);if(!x.cmp_seeded){seedCmp(x);x.cmp_seeded=true;this.save(x)}if(!x.dev_seeded){seedDev(x);x.dev_seeded=true;this.save(x)}return x},
+  load(){let x=null;try{x=JSON.parse(localStorage.getItem(this.key))}catch(e){}if(!x){x=seed();this.save(x)}if(!x.ideas){x.customers=x.customers||[];seedIdeas(x);this.save(x)}if(!x.pn_seeded){seedPNs(x);x.pn_seeded=true;this.save(x)}TABLES.forEach(t=>x[t]=x[t]||[]);if(!x.fam_seeded){seedFam(x);x.fam_seeded=true;this.save(x)}if(!x.cmp_seeded){seedCmp(x);x.cmp_seeded=true;this.save(x)}if(!x.dev_seeded){seedDev(x);x.dev_seeded=true;this.save(x)}return x},
   save(x){try{localStorage.setItem(this.key,JSON.stringify(x))}catch(e){}}};
 // one shared comparison from a colleague, so demo users see how saved and shared comparisons work
 // sample development roadmap entries (v2.17) for the demo controllers and the gateway
@@ -1465,6 +1472,12 @@ function seedDev(x){
   add('C-200','maintenance','Last firmware maintenance release',-2,2,'in_progress');add('C-200','test','EMC re-test for LTB lot',1,3,'planned');
   add('C-300','feature','Secure boot',-3,2,'in_progress');{const z=x.dev_items[x.dev_items.length-1];if(z){z.details='Verify the signed bootloader chain on all C-300 variants.\nCustomer request from two OEMs in construction.';z.link='https://jira.example.com/browse/C300-142'}}add('C-300','feature','CODESYS V3.5 SP20 support',1,5,'planned');add('C-300','test','Validation campaign (E1 mark)',3,6,'at_risk');add('C-300','maintenance','Bootloader update',-6,-3,'done');add('C-300','feature','CAN FD option',5,10,'planned');add('C-300','feature','Old web UI',-1,1,'cancelled');
   add('C-400S','feature','logi.CAD 3 runtime port',0,6,'in_progress');add('C-400S','test','Pilot customer field test',6,9,'planned');
+}
+// v2.18: one sample product family in demo mode (PDM-8 is the default variant, PDM-12 a second variant)
+function seedFam(x){
+  x.product_families=x.product_families||[];const a=x.products.find(p=>p.part_number==='PDM-8'),b=x.products.find(p=>p.part_number==='PDM-12');if(!a||!b)return;
+  const now=new Date().toISOString(),f={id:uid(),name:'PDM',supplier_id:a.supplier_id,description:'Power distribution modules',default_product_id:a.id,created_at:now,updated_at:now};
+  x.product_families.push(f);a.family_id=f.id;b.family_id=f.id;
 }
 function seedCmp(x){
   const c=x.products.filter(p=>p.category==='controller'&&!['rejected'].includes(p.lifecycle)).sort((a,b)=>a.part_number.localeCompare(b.part_number)).slice(0,3);
@@ -1504,6 +1517,8 @@ async function remove(table,id){
     S.data[table]=S.data[table].filter(x=>x.id!==id);
     if(table==='products'){S.data.transitions=S.data.transitions.filter(t=>t.from_product_id!==id&&t.to_product_id!==id);S.data.events=S.data.events.filter(e=>e.product_id!==id);S.data.part_numbers=S.data.part_numbers.filter(x=>x.product_id!==id);S.data.dev_items=S.data.dev_items.filter(x=>x.product_id!==id)}
     if(table==='suppliers')S.data.events=S.data.events.filter(e=>e.supplier_id!==id);
+    if(table==='product_families')S.data.products.forEach(p=>{if(p.family_id===id)p.family_id=null});
+    if(table==='products')(S.data.product_families||[]).forEach(f=>{if(f.default_product_id===id)f.default_product_id=null});
     if(table==='ideas')IDEA_TABLES.slice(1).forEach(t=>S.data[t]=S.data[t].filter(x=>x.idea_id!==id));
     if(table==='customers')S.data.customer_products=S.data.customer_products.filter(c=>c.customer_id!==id);
     if(table==='transitions')S.data.customer_products.forEach(c=>{if(c.transition_id===id)c.transition_id=null});
@@ -1657,7 +1672,7 @@ const FORMS={
  products:{title:'Product',defaults:{lifecycle:'evaluating',category:'controller',markets:[],currency:'USD'},fields:()=>[
   {h:'Product'},{k:'photo',l:'Photo',t:'photo'},{k:'part_number',l:'Model / part number',req:1},{k:'name',l:'Description',req:1},
   {k:'supplier_id',l:'Supplier',t:'select',o:supOpts(),req:1},{k:'category',l:'Category',t:'select',o:Object.entries(CATS1),req:1},
-  {k:'family',l:'Series / family'},{k:'sub_type',l:'Sub-type'},{k:'product_code',l:'Product ID (e.g. CTL-17)'},
+  {k:'family_id',l:'Variant of (product family)',t:'select',o:famOpts(),opt:1},{k:'family',l:'Series'},{k:'sub_type',l:'Sub-type'},{k:'product_code',l:'Product ID (e.g. CTL-17)'},
   {k:'lifecycle',l:'Lifecycle status',t:'select',o:LIFECYCLE.map(x=>[x.k,x.f||x.l]),req:1},{k:'owner',l:'Owner (person responsible)',list:1,opt:1},
   {k:'website_status',l:'Website status',t:'select',o:WEBSTATUS.map(x=>[x,x])},
   {k:'markets',l:'Markets',t:'multi',na:'markets',o:S.data.markets.map(m=>[m.name,m.name+(m.status==='considering'?' (considering)':'')])},
@@ -1709,6 +1724,7 @@ const FORMS={
   {k:'event_date',l:'Date',t:'date',req:1},{k:'kind',l:'Type',t:'select',o:EVK,req:1},{k:'title',l:'Title',req:1},
   {k:'product_id',l:'Product',t:'select',o:prodOpts()},{k:'supplier_id',l:'Supplier',t:'select',o:supOpts()},
   {k:'details',l:'Details',t:'textarea'},{k:'source_url',l:'Link (PCN, roadmap deck…)',t:'url'}]},
+ product_families:{title:'Product family',fields:()=>[{k:'name',l:'Family name (shown as one product on Portfolio and Products)',req:1},{k:'supplier_id',l:'Supplier',t:'select',o:supOpts(),req:1},{k:'description',l:'Description'},{k:'default_product_id',l:'Default variant (its lifecycle, dates and risks count for the family)',t:'select',o:famDefOpts()}]},
  suppliers:{title:'Supplier',defaults:{color:'#2563eb'},fields:()=>[{k:'name',l:'Name',req:1},{k:'color',l:'Color on timeline',t:'color'},{k:'country',l:'Country (name or 2-letter code, e.g. Germany or DE)'},{k:'roadmap_cadence',l:'Roadmap cadence'},{k:'contact',l:'Contact'},{k:'notes',l:'Notes',t:'textarea'}]},
  markets:{title:'Market',defaults:{status:'active'},fields:()=>[{k:'name',l:'Name',req:1},{k:'status',l:'Status',t:'select',o:[['active','Focus market'],['considering','Considering (new market)']],req:1},{k:'notes',l:'Notes',t:'textarea'}]}
 };
@@ -1867,6 +1883,7 @@ const FGROUPS=[
 let _pnHit=null,_pnQ=null;
 function qHit(p){
   const q=S.F.q.trim().toLowerCase();if(!q)return true;
+  if(p._vars&&(String(p.part_number).toLowerCase().includes(q)||p._vars.some(v=>qHit(v))))return true;
   if(_pnQ!==q){_pnQ=q;_pnHit=new Set(S.data.part_numbers.filter(x=>String(x.part_number).toLowerCase().includes(q)).map(x=>x.product_id))}
   return _pnHit.has(p.id)||[p.part_number,p.name,p.family,p.sub_type,p.product_code,(p.can_protocols||[]).join(' '),(p.interfaces||[]).join(' '),(p.io_types||[]).join(' '),(p.markets||[]).join(' '),p.connector,p.software_platform,sup(p)?.name].join(' ').toLowerCase().includes(q);
 }
@@ -1875,14 +1892,14 @@ function passes(p,except){
   if(!qHit(p))return false;
   return FGROUPS.every(g=>g.k===except||!S.F[g.k].length||g.val(p).some(v=>S.F[g.k].includes(v)));
 }
-const filtered=()=>S.data.products.filter(p=>passes(p));
+const filtered=()=>PU().filter(p=>passes(p));
 const activeCount=()=>FGROUPS.reduce((n,g)=>n+S.F[g.k].length,0)+(S.F.q.trim()?1:0)+(S.hsel?1:0);
 function filterBody(gs){
-  gs=gs||FGROUPS;const total=S.data.products.length,shown=filtered().length;
+  gs=gs||FGROUPS;const total=PU().length,shown=filtered().length;
   return`<div class="fsum"><span>${shown===total?`All ${total} products`:`<b>${shown}</b> of ${total} products`}</span>${activeCount()?'<button class="btn ghost sm" data-act="fclrall">Clear all</button>':''}</div>`+
   gs.map(g=>{const opts=g.opts();if(!opts.length)return'';const sel=S.F[g.k];
     return`<div class="fsec"><div class="fsh">${g.l}${sel.length?`<button class="btn ghost sm" data-act="fclr" data-arg="${g.k}">Show all</button>`:''}</div><div class="chips wrap">`+
-    opts.map(([v,l,color])=>{const on=sel.includes(v),c=S.data.products.filter(p=>passes(p,g.k)&&g.val(p).includes(v)).length;
+    opts.map(([v,l,color])=>{const on=sel.includes(v),c=PU().filter(p=>passes(p,g.k)&&g.val(p).includes(v)).length;
       return`<button class="chip fchip ${on?'on':''} ${!c&&!on?'zero':''}" data-act="fx" data-arg="${g.k}" data-id="${esc(v)}">${color?`<i class="dot" style="background:${esc(color)};width:8px;height:8px"></i>`:''}${esc(l)}<span class="cnt">${c}</span></button>`}).join('')+`</div></div>`}).join('');
 }
 const ICO_FILTER='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/></svg>';
@@ -1949,7 +1966,7 @@ function kpi(ico,l,n,tot,c,arg){
 }
 function kpis(){
   // the tiles ignore the lifecycle filter, so they always show the whole picture for the other filters
-  const ps=S.data.products.filter(p=>passes(p,'ph')),tot=ps.length,cnt=ks=>ps.filter(p=>ks.includes(phase(p))).length;
+  const ps=PU().filter(p=>passes(p,'ph')),tot=ps.length,cnt=ks=>ps.filter(p=>ks.includes(phase(p))).length;
   const t=kpi(I.mkt,'Total products &amp; services',tot,0,null,'total');
   const dev=kpi(I.dev,'In development',cnt(['development','evaluating','onboarding']),tot,LC.development.c,'pipeline');
   if(S.tab==='products')return t+kpi(I.check,'Active',cnt(['active']),tot,LC.active.c,'active')+dev
@@ -2068,7 +2085,7 @@ function healthView(ps){
   const hrow=r=>{const n=r[2]?r[2].length:r[4],act=r[0]==='migs'?'data-act="statgo" data-arg="mig"':`data-act="hset" data-arg="${r[0]}"`;
     return`<div class="hrow ${n?'go':'zero'}" ${n?act:''}><span class="hn" style="--c:${r[3]}">${n}</span><span class="grow">${r[1]}</span>${n?'<i class="car rt"></i>':''}</div>`};
   const irow=x=>`<div class="hrow hins ${x.n?'go':'zero'}" ${x.n?`data-act="hdet" data-arg="${x.k}"`:''}><span class="hii" style="--c:${x.c}">${ic(x.i)}</span><span class="grow"><b>${x.n} ${esc(x.t)}</b><small>${esc(x.sub)}</small></span>${x.n?'<i class="car rt"></i>':''}</div>`;
-  const ev=upcoming(hzMonths(),ids),hzL=S.hz==='all'?'all dates':(HZ.find(h=>h[0]===S.hz)||HZ[0])[1].toLowerCase();
+  const ev=upcoming(hzMonths(),uIds(ps)),hzL=S.hz==='all'?'all dates':(HZ.find(h=>h[0]===S.hz)||HZ[0])[1].toLowerCase();
   return`<div class="hgrid">
     ${hcard2('cat','Portfolio by category','Products in each category, and the share of them that is Active. Smaller categories are combined as Other.',htab(['Category','Products','Active'],catRows))}
     ${hcard2('mkt','Market distribution','Share of products sold into each market. A hollow dot marks a Considering (new) market. A product can be in more than one market, so shares can add up to more than 100%.',htab(['Market','Products','Share'],mktRows)+(noMkt?`<div class="hnote">${noMkt} product${noMkt>1?'s have':' has'} no market.</div>`:''))}
@@ -2182,6 +2199,7 @@ function pnsOf(p){
 }
 // one part number: plain text; several: a drop-down listing all of them (with variant, status, LTB)
 function pnSel(p,plain){
+  if(p._vars)return varSel(p,plain);
   const L=pnsOf(p);
   if(!L.length)return`<span class="pnx ${p.product_code?'':'pn0'}">${esc(p.product_code||'No part numbers')}</span>`;
   if(L.length===1||plain)return`<span class="pnx">${esc(L[0].part_number)}${L.length>1?` <span class="pnc">+${L.length-1}</span>`:''}</span>`;
@@ -2260,10 +2278,10 @@ function prodTable(L,grouped){
   return`<div class="ptw"><table class="ptab"><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 function exportCSV(){
-  const L=listRows(S.rows,S.tab==='products'&&S.incOnly),q=v=>{v=v==null?'':String(v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const L=listRows(S.rows,S.tab==='products'&&S.incOnly).flatMap(p=>p._vars||[p]),q=v=>{v=v==null?'':String(v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
   const ORD=[...new Set(Object.values(HWT).flat())],hwk=[...new Set(L.flatMap(p=>Object.keys(p.hardware||{})))].sort((a,b)=>(ORD.indexOf(a)+1||99)-(ORD.indexOf(b)+1||99));
-  const H=['Product ID','Part number','Description','Owner','Supplier','Category','Status','Supplier release','Onboard','NRND','LTB','Last ship','EOL','List price','Cost','Currency','Price basis','Pricing model','Billing period','Renewal price','Inputs','Outputs','I/O types','CAN ports','Ethernet ports','Interfaces','CAN protocols','Markets','Successor','Missing data','Not applicable','Part numbers',...hwk.map(k=>'HW: '+k)];
-  const rows=L.map(p=>[p.product_code,p.part_number,p.name,p.owner,sup(p)?.name,CATS1[p.category],LC[phase(p)]?.l,p.supplier_release_date,p.onboard_date,p.nrnd_date,p.ltb_date,p.last_ship_date,p.eol_date,p.list_price,p.cost,p.currency,p.price_basis,PRM[p.pricing_model]||'',p.billing_period||'',p.renewal_price??'',p.inputs,p.outputs,(p.io_types||[]).join('; '),p.can_ports,p.ethernet_ports,(p.interfaces||[]).join('; '),(p.can_protocols||[]).join('; '),(p.markets||[]).join('; '),S.data.transitions.filter(t=>t.from_product_id===p.id).map(t=>pnOf(t.to_product_id)).join('; '),completeness(p).missing.join('; '),[...naOf(p)].map(k=>NA_L[k]).join('; '),pnsOf(p).map(x=>x.part_number).join('; '),...hwk.map(k=>(p.hardware||{})[k])].map(q).join(','));
+  const H=['Product ID','Part number','Family','Description','Owner','Supplier','Category','Status','Supplier release','Onboard','NRND','LTB','Last ship','EOL','List price','Cost','Currency','Price basis','Pricing model','Billing period','Renewal price','Inputs','Outputs','I/O types','CAN ports','Ethernet ports','Interfaces','CAN protocols','Markets','Successor','Missing data','Not applicable','Part numbers',...hwk.map(k=>'HW: '+k)];
+  const rows=L.map(p=>[p.product_code,p.part_number,famLabel(p),p.name,p.owner,sup(p)?.name,CATS1[p.category],LC[phase(p)]?.l,p.supplier_release_date,p.onboard_date,p.nrnd_date,p.ltb_date,p.last_ship_date,p.eol_date,p.list_price,p.cost,p.currency,p.price_basis,PRM[p.pricing_model]||'',p.billing_period||'',p.renewal_price??'',p.inputs,p.outputs,(p.io_types||[]).join('; '),p.can_ports,p.ethernet_ports,(p.interfaces||[]).join('; '),(p.can_protocols||[]).join('; '),(p.markets||[]).join('; '),S.data.transitions.filter(t=>t.from_product_id===p.id).map(t=>pnOf(t.to_product_id)).join('; '),completeness(p).missing.join('; '),[...naOf(p)].map(k=>NA_L[k]).join('; '),pnsOf(p).map(x=>x.part_number).join('; '),...hwk.map(k=>(p.hardware||{})[k])].map(q).join(','));
   const b=new Blob(['﻿'+[H.join(','),...rows].join('\r\n')],{type:'text/csv'}),a=document.createElement('a');
   a.href=URL.createObjectURL(b);a.download=`portfolium-${iso(today)}.csv`;document.body.appendChild(a);a.click();a.remove();
 }
@@ -2443,6 +2461,7 @@ function viewMore(){
   const c=cfg(),ev=S.data.events.slice().sort((a,b)=>b.event_date.localeCompare(a.event_date)).slice(0,12);
   const staffPart=isContrib()?'':`<div class="sec"><h2>Suppliers</h2>${lk('<button class="btn ghost sm" data-act="new" data-arg="suppliers">+ Add</button>')}</div>
   ${S.data.suppliers.map(s=>{const n=S.data.products.filter(p=>p.supplier_id===s.id).length;return`<div class="li" data-act="edit" data-arg="suppliers" data-id="${s.id}"><i class="dot" style="background:${esc(s.color)}"></i><div class="grow"><div class="pn">${supFlag(s)}${esc(s.name)}</div><div class="mut">${n} product${n===1?'':'s'}${s.roadmap_cadence?' · '+esc(s.roadmap_cadence):''}</div></div></div>`}).join('')}
+  ${famSettings()}
   <div class="sec"><h2>Markets</h2>${lk('<button class="btn ghost sm" data-act="new" data-arg="markets">+ Add</button>')}</div>
   <div class="card">${[['active','Focus markets'],['considering','Considering']].map(([st,l])=>{const L=S.data.markets.filter(m=>(m.status==='considering')===(st==='considering'));return L.length?`<div class="mkgrp"><div class="mut mkgl">${l}</div><div class="chips wrap">${L.map(m=>`<button class="chip ${st==='considering'?'mkcons':''}" data-act="edit" data-arg="markets" data-id="${m.id}"><span class="mkd" style="--c:${mktC(m.name)}"></span>${esc(m.name)}</button>`).join('')}</div></div>`:''}).join('')}</div>
   <div class="sec"><h2>Supplier notices & events</h2>${lk('<button class="btn ghost sm" data-act="new" data-arg="events">+ Add</button>')}</div>
@@ -2519,7 +2538,7 @@ const SHEETS={
   const dateRows=[['supplier_release_date','Supplier release'],['sample_date','Samples'],['onboard_date','Onboarded'],['nrnd_date','NRND / EOL notice'],['ltb_date','Last-time buy'],['last_ship_date','Last ship'],['end_of_support_date','End of support'],['eol_date','End of life']].filter(([k],i)=>i<5||p[k]);
   const pnRow=x=>`<div class="ev" ${canEdit()?`data-act="edit" data-arg="part_numbers" data-id="${x.id}"`:''}><div class="grow"><b>${esc(x.part_number)}</b>${x.variant?` <span class="mut">· ${esc(x.variant)}</span>`:''}${x.successor_pn?`<div class="mut">→ ${esc(x.successor_pn)}</div>`:''}</div>${x.status?`<span class="tag">${esc(x.status)}</span>`:''}${x.ltb_date?`<span class="mut" style="font-size:12px">LTB ${fmtMY(x.ltb_date)}</span>`:''}</div>`;
   return{title:p.part_number,right:lk(`<button class="btn ghost" data-act="edit" data-arg="products" data-id="${p.id}">Edit</button>`),body:`
-   <div class="hero"><div class="heroph">${catIc(p,'xl')}<div><h2>${esc(p.part_number)}</h2><div class="mut">${esc(p.name)}</div></div></div>
+   ${famBar(p)}<div class="hero"><div class="heroph">${catIc(p,'xl')}<div><h2>${esc(p.part_number)}</h2><div class="mut">${esc(p.name)}</div></div></div>
    <div class="row" style="margin-top:8px;flex-wrap:wrap">${badge(ph)}<span class="tag"><i class="dot" style="background:${esc(s?.color||'#999')};width:7px;height:7px"></i> ${esc(s?.name||'')}</span><span class="tag">${esc(p.family||CATS1[p.category]||'')}</span>${p.website_status?`<span class="tag">Web: ${esc(p.website_status)}</span>`:''}</div>
    ${p.sub_type?`<div class="mut" style="margin-top:6px">${esc(p.sub_type)}${p.product_code?' · '+esc(p.product_code):''}</div>`:''}</div>
    ${ph==='rejected'?'':`<div class="card" style="margin-top:14px"><div class="stepper">${steps.map((k,i)=>`<i style="${i<=ri?`background:${LC[k].c}`:''}"></i>`).join('')}</div><div class="stepl"><span>Dev</span><span>Eval</span><span>Onboard</span><span>Active</span><span>NRND</span><span>LTB</span><span>EOL</span></div></div>`}
@@ -3984,7 +4003,7 @@ function upcomingFor(p,n){
 }
 function hovCard(p,ev,touch){
   const ph=phase(p),s=sup(p),out=S.data.transitions.filter(t=>t.from_product_id===p.id),inn=S.data.transitions.filter(t=>t.to_product_id===p.id);
-  let h=`<h4><span>${esc(p.part_number)}</span>${badge(ph)}</h4><div class="hs"><i class="dot" style="background:${esc(s?.color||'#999')};width:7px;height:7px"></i> ${esc(s?.name||'')} · ${esc(p.sub_type||CATS1[p.category]||'')}</div>`;
+  let h=`<h4><span>${esc(famOf(p)?famOf(p).name:p.part_number)}</span>${badge(ph)}</h4>${famOf(p)?`<div class="hs" style="margin:0">Variant: ${esc(p.part_number)}</div>`:''}<div class="hs"><i class="dot" style="background:${esc(s?.color||'#999')};width:7px;height:7px"></i> ${esc(s?.name||'')} · ${esc(p.sub_type||CATS1[p.category]||'')}</div>`;
   if(ev)h+=`<div class="tr" style="border-left:3px solid ${EVC[ev.kind]||'#2563eb'}"><div class="mut" style="font-size:11.5px">${esc((EVK.find(k=>k[0]===ev.kind)||[])[1]||'Event')} · ${fmt(ev.event_date)} · ${relTxt(ev.event_date)}</div><b>${esc(ev.title)}</b>${ev.details?`<div class="mut" style="margin-top:3px">${esc(ev.details)}</div>`:''}</div>`;
   if(['nrnd','ltb','eol'].includes(ph)){
     const dates=[['nrnd_date','NRND'],['ltb_date','Last-time buy'],['last_ship_date','Last ship'],['eol_date','End of life']].filter(([k])=>p[k]);
@@ -4124,6 +4143,7 @@ document.addEventListener('submit',async e=>{
       if(top.fromIdea&&saved?.id){await ideaSave('idea_links',{idea_id:top.fromIdea,kind:'dev_item',target_id:saved.id},['link',{kind:'dev_item'}]);
         if(['new','under_review','needs_info'].includes(ideaById(top.fromIdea)?.status))await setStatus(top.fromIdea,'accepted')}
       if(oldMarket&&o.name&&oldMarket!==o.name)await renameMarket(oldMarket,o.name);
+      if(top.table==='product_families'&&saved?.default_product_id){const dp=byId('products',saved.default_product_id);if(dp&&dp.family_id!==saved.id)await save('products',{id:dp.id,family_id:saved.id})}
       toast('Saved');S.stack.pop();renderMain();renderSheet()}catch(err){toast(errMsg(err))}
   }
 });
@@ -4205,10 +4225,10 @@ const hLvl=s=>s>=75?['Good','#16A34A']:s>=50?['Fair','#D97706']:['Needs attentio
 const ICO_UP='<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M8 17h6"/>';
 function pfSummary(){
   // like the old tiles: follow every filter except Lifecycle, so the whole lifecycle picture stays visible
-  const ps=S.data.products.filter(p=>passes(p,'ph')),tot=ps.length;
+  const ps=PU().filter(p=>passes(p,'ph')),tot=ps.length;
   const risk=[...new Set(riskRows(ps).slice(0,3).flatMap(r=>r[2]))];
   S.hsets={...(S.hsets||{}),atrisk:{l:'At risk (needs action)',ids:risk}};
-  S.upN=upcoming(12,new Set(filtered().map(p=>p.id))).length;
+  S.upN=upcoming(12,uIds(filtered())).length;
   const H=pfScore(ps),[lv,lc]=hLvl(H.score),C=2*Math.PI*26;
   const ring=`<svg class="pfr" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26"/><circle class="on" cx="32" cy="32" r="26" stroke-dasharray="${C*H.score/100} ${C}"/><text x="32" y="37">${tot?H.score+'%':'—'}</text></svg>`;
   const health=`<button class="pfc pfh" id="pfhc" data-act="hpop" title="How the score works">${ring}<span class="grow"><span class="pfl">Portfolio health <span class="hinfo">i</span></span>
@@ -4230,7 +4250,7 @@ function pfSummary(){
 /* the health breakdown (click the Portfolio health card) */
 function renderHpop(){
   const el=$('#pfpop');if(!el)return;if(!S.hpop){el.innerHTML='';return}
-  const H=pfScore(S.data.products.filter(p=>passes(p,'ph'))),[lv,lc]=hLvl(H.score);
+  const H=pfScore(PU().filter(p=>passes(p,'ph'))),[lv,lc]=hLvl(H.score);
   el.innerHTML=`<div class="umenu-bg" data-act="hpclose"></div><div class="umenu hpop" role="dialog" aria-label="Portfolio health"><div class="hph"><b>Portfolio health · ${H.score}%</b><span style="color:${lc};font-weight:650">${lv}</span></div>
     ${H.parts.map(p=>`<div class="hpr"><div class="hprt"><span>${esc(p.l)}</span><b>${p.v}%</b></div><i class="hpb"><b style="width:${p.v}%;background:${hLvl(p.v)[1]}"></b></i><span class="mut">${esc(p.d)}</span></div>`).join('')}
     <div class="mut hpf">The score is the average of these five parts. It follows the current search and filters, except Lifecycle.</div></div>`;
@@ -4240,7 +4260,7 @@ function renderHpop(){
 function renderUp(){
   const el=$('#updr');if(!el)return;if(!S.updr){el.innerHTML='';return}
   el.style.display=S.stack.length?'none':'';
-  const up=upcoming(12,new Set(filtered().map(p=>p.id)));
+  const up=upcoming(12,uIds(filtered()));
   el.innerHTML=`<div class="drw-bg" data-act="upclose"></div><aside class="drw" role="dialog" aria-label="Next 12 months"><div class="drwh"><div class="grow"><h3>Next 12 months</h3><span class="mut">${up.length} date${up.length===1?'':'s'} and event${up.length===1?'':'s'} · follows the current search and filters</span></div>
     ${lk(`<button class="btn sm" data-act="new" data-arg="events">+ Event</button>`)}<button class="xbtn" data-act="upclose" aria-label="Close">${ic('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div>
     <div class="drwb">${up.length?up.map(upItem).join(''):'<div class="empty">Nothing scheduled in the next 12 months.</div>'}</div></aside>`;
@@ -4388,7 +4408,7 @@ Object.assign(A,{
  ppg:(id,k)=>{S.ppg=Math.max(0,+k);S._keepPage=true;refreshResults();$('#results')?.scrollIntoView({block:'start'})},
  pbclr:()=>{S.psel.clear();refreshResults()},
  pbcmp:()=>{const ids=[...S.psel];if(!ids.length)return;S.cmp.ids=ids;S.cmp.saved=null;S.cmp.view='cmp';S.psel.clear();S.tab='compare';S.stack=[];saveView();renderAll();window.scrollTo(0,0)},
- pbcsv:()=>{const keep=S.rows,inc=S.incOnly;S.rows=S.data.products.filter(p=>S.psel.has(p.id));S.incOnly=false;exportCSV();S.rows=keep;S.incOnly=inc},
+ pbcsv:()=>{const keep=S.rows,inc=S.incOnly;S.rows=PU().filter(p=>S.psel.has(p.id));S.incOnly=false;exportCSV();S.rows=keep;S.incOnly=inc},
  pbown:()=>push({type:'setowner',noun:'product',items:[...S.psel].map(id=>({table:'products',id}))}),
  tvstp:(id,k)=>{S.tv.st=k==='all'||(S.tv.st.length===1&&S.tv.st[0]===k)?[]:[k];S.tvpg=0;tvRefresh()},
  tvpg:(id,k)=>{S.tvpg=Math.max(0,+k);tvRefresh();$('#tvres')?.scrollIntoView({block:'start'})},
@@ -4443,7 +4463,7 @@ const FDI={life:I.mkt,sup:I.bld,mkt:'<path d="M4 20V10M9.5 20V6M15 20v-8M20.5 20
   car:'<path d="m6 9 6 6 6-6"/>',ok:'<path d="m5 12.5 4.5 4.5L19 7.5"/>'};
 const fdG=(k)=>FGROUPS.find(g=>g.k===k);
 const FDA={
-  products:{noun:'product',state:()=>S.F,items:()=>S.data.products,pass:(x,ex)=>passes(x,ex),apply:()=>refreshResults(),
+  products:{noun:'product',state:()=>S.F,items:()=>PU(),pass:(x,ex)=>passes(x,ex),apply:()=>refreshResults(),
     groups:()=>[
       {k:'ph',l:'Lifecycle',i:FDI.life,opts:fdG('ph').opts,val:fdG('ph').val,primary:1},
       {k:'sup',l:'Supplier',i:FDI.sup,opts:fdG('sup').opts,val:fdG('sup').val,find:1,top:5},
@@ -4647,6 +4667,40 @@ function devShow(el,x,y,touch){
   if(HOV.key!==key){HOV.el.className='hov'+(touch?' touch':'');HOV.el.innerHTML=devCard(it,touch);HOV.key=key}
   HOV.el.style.display='block';HOV.touch=touch;hovMove(x,y);
 }
+/* ---------- v2.18: product families ----------
+   A family (table product_families) groups products that are variants of one mainline product, e.g. ioBLOC 6 =
+   Combo (default) + Input + Output. Each variant stays a full product (details, prices, part numbers, transitions).
+   PU() is the product list the Portfolio and Products pages and every count use: products without a family as they
+   are, plus ONE row per family = a copy of its default variant with the family name (same id as the default variant,
+   so events, transitions, customers and risks are the default variant's). _vars holds all variants, default first. */
+const famById=id=>(S.data.product_families||[]).find(f=>f.id===id);
+const famOf=p=>p&&p.family_id?famById(p.family_id)||null:null;
+function famVars(f){const v=S.data.products.filter(p=>p.family_id===f.id).sort((a,b)=>a.part_number.localeCompare(b.part_number));
+  const i=v.findIndex(p=>p.id===f.default_product_id);if(i>0)v.unshift(v.splice(i,1)[0]);return v}
+function PU(){const out=[],seen=new Set();
+  S.data.products.forEach(p=>{const f=famOf(p);if(!f){out.push(p);return}if(seen.has(f.id))return;seen.add(f.id);
+    const v=famVars(f);if(v.length)out.push({...v[0],part_number:f.name,name:f.description||v[0].name,photo:f.photo||v[0].photo,_fam:f,_vars:v,_vn:v[0].part_number})});
+  return out}
+const uIds=ps=>new Set(ps.flatMap(p=>p._vars?p._vars.map(v=>v.id):[p.id]));
+const famLabel=p=>{const f=famOf(p);return f?f.name+(famVars(f)[0]===p?' (default variant)':''):''};
+const famOpts=()=>(S.data.product_families||[]).slice().sort((a,b)=>a.name.localeCompare(b.name)).map(f=>[f.id,f.name]);
+function famDefOpts(){const fid=S.stack[S.stack.length-1]?.id,f=fid&&famById(fid);
+  const inF=f?famVars(f):[],free=S.data.products.filter(p=>!p.family_id).sort((a,b)=>a.part_number.localeCompare(b.part_number));
+  return[...inF.map(p=>[p.id,p.part_number]),...free.map(p=>[p.id,p.part_number+' (joins this family)'])]}
+const PHOUT=['nrnd','ltb','eol'];
+function varSel(p,plain){const V=p._vars,n=V.slice(1).filter(x=>PHOUT.includes(phase(x))).length;
+  const w=n?`<span class="vwarn" title="${esc(V.slice(1).filter(x=>PHOUT.includes(phase(x))).map(x=>x.part_number+': '+LC[phase(x)].l).join('\n'))}">${n} variant${n>1?'s':''} phasing out</span>`:'';
+  if(plain)return`<span class="pnx">${V.length} variants</span>${w}`;
+  const o=(x,i)=>[x.part_number,i?'':'default',LC[phase(x)]?.l].filter(Boolean).map(esc).join(' · ');
+  return`<span class="pnw vsel"><select class="pnsel" data-act="noop" aria-label="Variants of ${esc(p.part_number)}" title="${V.length} variants">${V.map((x,i)=>`<option>${o(x,i)}</option>`).join('')}</select><span class="pnc">${V.length}</span></span>${w}`}
+function famBar(p){const f=famOf(p);if(!f)return'';const V=famVars(f);
+  return`<div class="fambar"><div class="fbh"><span class="mut">Variant of</span> <b>${esc(f.name)}</b><span class="mut">· ${V.length} variants</span>${lk(`<button class="btn ghost sm" data-act="edit" data-arg="product_families" data-id="${f.id}">Edit family</button>`)}</div>
+    <div class="chips wrap fvch">${V.map((v,i)=>`<button class="chip ${v.id===p.id?'on':''}" data-act="famvar" data-id="${v.id}">${esc(v.part_number)}${i===0?'<small> · default</small>':''}</button>`).join('')}</div></div>`}
+function famSettings(){const F=(S.data.product_families||[]).slice().sort((a,b)=>a.name.localeCompare(b.name));
+  return`<div class="sec"><h2>Product families</h2>${lk('<button class="btn ghost sm" data-act="new" data-arg="product_families">+ Add</button>')}</div>
+  ${F.length?F.map(f=>{const V=famVars(f),s=byId('suppliers',f.supplier_id);return`<div class="li" data-act="edit" data-arg="product_families" data-id="${f.id}"><i class="dot" style="background:${esc(s?.color||'#999')}"></i><div class="grow"><div class="pn">${esc(f.name)}</div><div class="mut">${esc(s?.name||'')} · ${V.length} variant${V.length===1?'':'s'}${V[0]?' · default '+esc(V[0].part_number):''}</div></div></div>`}).join('')
+    :'<div class="card empty">No families yet. A family shows variants of one product as a single product, e.g. ioBLOC 6 with Input, Output and Combo. Create the family here, then set "Variant of" on each product.</div>'}`}
+Object.assign(A,{famvar:id=>{const t=S.stack[S.stack.length-1];if(t&&t.type==='product'){t.id=id;t._st=0;renderSheet()}else push({type:'product',id})}});
 Object.assign(A,{devfold:id=>{S.devColl=S.devColl.includes(id)?S.devColl.filter(x=>x!==id):[...S.devColl,id];saveView();refreshResults()}});
 </script>
 </body>
