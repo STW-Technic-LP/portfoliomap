@@ -1323,6 +1323,9 @@ select:disabled{opacity:.6;cursor:not-allowed}
 .tl-dev{display:flex;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--line) 22%,var(--card))}
 .tl-dev .tl-lab.dvl{display:flex;align-items:flex-start;gap:6px;padding:6px 8px 6px 46px;font-size:12px;color:var(--mut);background:color-mix(in srgb,var(--line) 22%,var(--card))}
 .tl-dev .tl-track{position:relative}
+/* v2.17.2: the lane looks pressed in under its product row (shadow cast by the row above, faint edge below) */
+.tl-dev>.tl-lab,.tl-dev>.tl-track{box-shadow:inset 0 9px 9px -6px rgba(15,23,42,.22),inset 0 -3px 4px -3px rgba(15,23,42,.08)}
+@media (prefers-color-scheme:dark){.tl-dev>.tl-lab,.tl-dev>.tl-track{box-shadow:inset 0 8px 9px -6px rgba(0,0,0,.6),inset 0 -3px 4px -3px rgba(0,0,0,.35)}}
 .dvf{border:0;background:none;padding:2px;cursor:pointer;color:var(--mut);display:inline-flex}
 .dvn{padding-top:2px;white-space:nowrap}
 .dva{margin-left:auto;padding:0 6px;font-size:11.5px}
@@ -1351,7 +1354,7 @@ select:disabled{opacity:.6;cursor:not-allowed}
 <div id="toast"></div>
 <script>
 /* App version: bump on every delivered change (major.minor.patch) and add a line to Version history in HANDOFF.md */
-const APP_VERSION='2.17.1',APP_BUILD='2026-11-30';
+const APP_VERSION='2.17.2',APP_BUILD='2026-11-30';
 /* =====================================================================
    CONFIG — paste your Supabase project URL and anon (public) key here.
    Leave blank to run in Demo mode (sample data stored on this device),
