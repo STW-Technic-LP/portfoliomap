@@ -1252,6 +1252,60 @@ body:not(.wide) .cvhd .btn span,body:not(.wide) .cvmodes{display:flex;overflow-x
 .nainfo{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);margin:12px 2px 0}
 .nainfo .ic{width:15px;height:15px}
 
+
+/* ---- v2.20: Export report panel ---- */
+.xpbg{position:fixed;inset:0;background:rgba(15,23,42,.42);z-index:90}
+.xpr{position:fixed;top:0;right:0;bottom:0;width:min(1120px,100vw);background:var(--bg);z-index:91;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(2,6,23,.25)}
+.xph{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--card)}
+.xph h3{margin:0;font-size:17px}.xph .mut{font-size:12.5px}
+.xphi{width:36px;height:36px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--pri) 10%,var(--card));color:var(--pri)}
+.xphi .ic{width:19px;height:19px}
+.xpbody{flex:1;min-height:0;display:grid;grid-template-columns:360px 1fr;grid-template-rows:minmax(0,1fr)}
+.xpopts,.xpprev{min-height:0}
+.xpopts{overflow-y:auto;padding:14px 16px 24px;border-right:1px solid var(--line);background:var(--card)}
+.xps{margin-bottom:18px}
+.xps h4{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.xps h4 .btn{text-transform:none;letter-spacing:0;padding:2px 8px}
+.xps select,.xpf input,.xpf textarea{width:100%;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--card);color:var(--ink)}
+.xpf{display:block;margin-bottom:10px}.xpf>span{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.xprow{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
+.xpseg{display:flex;width:100%}.xpseg button{flex:1}
+.xpc{display:flex;align-items:flex-start;gap:9px;padding:5px 2px;font-size:14px;cursor:pointer;line-height:1.3}
+.xpc input{-webkit-appearance:checkbox;appearance:auto;width:16px;height:16px;margin:1px 0 0;flex:none;accent-color:var(--pri)}
+.xpl{max-height:220px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;padding:4px 8px}
+.xpl .xpc{font-size:13px}
+.xpnote{font-size:12.5px}
+.xpprev{min-width:0;display:flex;flex-direction:column;background:color-mix(in srgb,var(--chip) 70%,var(--bg))}
+.xpph{display:flex;align-items:baseline;gap:10px;padding:10px 16px 0;font-size:13px}.xpph .mut{font-size:12px}
+.xppw{flex:1;min-height:0;overflow:auto;padding:12px 14px 24px}
+.xppbox{margin:0 auto;box-shadow:0 2px 14px rgba(2,6,23,.18);background:#fff;overflow:hidden}
+#xpif{border:0;display:block;transform-origin:0 0;background:#fff}
+.xpft{display:flex;align-items:center;gap:10px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
+.xpft .btn{height:40px;min-width:100px;justify-content:center;display:inline-flex;align-items:center;gap:6px}
+.xpft .btn .ic{width:16px;height:16px}
+.xpft .grow,.xph .grow{flex:1;min-width:0}
+body:not(.wide) .xpr{left:0;right:0;width:auto}
+body:not(.wide) .xpft .btn{min-width:0;flex:none}
+body:not(.wide) .pact:has(#xpbtn){display:flex}
+body:not(.wide) .ptitle:has(#xpbtn){display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+body:not(.wide) #xpbtn{height:36px;padding:0 10px;font-size:13px;white-space:nowrap}
+body:not(.wide) .xpbody{grid-template-columns:1fr}
+body:not(.wide) .xpprev{display:none}
+body:not(.wide) .xpopts{border-right:0}
+
+
+/* ---- v2.21: idea → product / roadmap ---- */
+.inxc{margin-top:12px;display:flex;flex-direction:column;gap:6px;border-left:3px solid #16A34A}
+.inxc>b{font-size:14px}.inxc>span.mut{font-size:13px;margin-top:-4px}
+.inx{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:10px;cursor:pointer}
+.inx:hover{background:var(--chip)}
+.inx .grow{min-width:0;display:flex;flex-direction:column}.inx small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inxi{width:34px;height:34px;flex:none;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.inxi .ic{width:17px;height:17px}
+.inxb{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.inxb .btn{display:inline-flex;align-items:center;gap:6px}.inxb .ic{width:15px;height:15px}
+.pideas .ev{align-items:center;gap:10px}.pideas .ichips{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:4px}.pideas .ivia{font-size:12px;margin-top:3px}.pideas .ist{flex:none;align-self:center;display:inline-flex}
+
 /* ---- v2.12: filter drawer ---- */
 body.fdlock{overflow:hidden}
 .fdbg{position:fixed;inset:0;background:rgba(2,6,23,.32);z-index:48;animation:fade .18s}
@@ -1355,6 +1409,185 @@ select:disabled{opacity:.6;cursor:not-allowed}
 .hov .dvd{white-space:pre-line;font-size:12.5px;line-height:1.45}
 @media (prefers-color-scheme:dark){.hov .dvs{background:color-mix(in srgb,var(--c,#64748b) 26%,var(--card));color:color-mix(in srgb,var(--c,#94a3b8) 50%,#fff)}}
 .dvnone{position:absolute;left:10px;top:6px;font-size:11.5px;color:var(--mut)}
+
+/* v2.22: settings gear, users & roles, product picker */
+.hgear{width:36px;height:36px;border-radius:50%;border:1px solid transparent;background:none;color:var(--mut);display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;margin-right:2px;transition:background .12s,color .12s}
+.hgear svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hgear:hover{background:var(--chip);color:var(--ink)}
+.hgear.on{color:var(--pri);background:color-mix(in srgb,var(--pri) 10%,transparent)}
+.ucard{padding:6px 0}
+.ucnt{font-size:12.5px;padding:6px 16px 8px;border-bottom:1px solid var(--line)}
+.uav{width:34px;height:34px;border-radius:50%;background:var(--chip);color:var(--ink);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.uinfo{min-width:0}
+.uinfo .mut{font-size:12.5px}
+.ustl{font-size:12.5px;margin-top:2px}
+.ust{font-weight:600}
+.ust.warn{color:var(--warn,#C27C0E)}
+.ust.tmp{color:var(--pri)}
+.uyou{font-size:11px;font-weight:600;color:var(--pri);background:color-mix(in srgb,var(--pri) 10%,transparent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.uact{display:flex;align-items:center;gap:6px;flex:none}
+.uact select{width:auto;min-width:122px;padding:6px 28px 6px 10px;font-size:13.5px}
+.urmx{width:72px}
+.btn.dangert{color:var(--bad)}
+.uroles{margin-top:10px;padding:12px 16px}
+.uroles summary{cursor:pointer;font-weight:600;font-size:14px}
+.urr{display:grid;grid-template-columns:100px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.uhow{font-size:12.5px;margin-top:10px;line-height:1.5}
+.urolepick{display:flex;flex-direction:column;gap:6px}
+.urp{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer}
+.urp input{margin-top:3px;width:auto}
+.urp>span{display:flex;flex-direction:column;gap:1px;font-size:13.5px}
+.urp:has(input:checked){border-color:var(--pri);background:color-mix(in srgb,var(--pri) 6%,var(--card))}
+.upwr{display:flex;gap:6px}
+.upwr input{flex:1;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.03em}
+.ferr{color:var(--bad);font-size:13px;min-height:0}
+.ferr:not(:empty){margin:6px 0}
+body:not(.wide) .urmx{display:none}
+.ppadd{margin-top:6px}
+.pchips:empty+.ppadd{margin-top:0}
+.pplock{overflow:hidden}
+.ppbg{position:fixed;inset:0;background:rgba(2,6,23,.4);z-index:55;animation:fade .15s}
+.ppp{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,calc(100vw - 48px));height:min(720px,calc(100vh - 64px));background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 64px rgba(2,6,23,.35);z-index:56;display:flex;flex-direction:column;overflow:hidden;animation:fade .15s}
+body:not(.wide) .ppp{left:0;top:0;transform:none;width:100vw;height:100%;border-radius:0;border:0;padding-top:env(safe-area-inset-top)}
+.pph{display:flex;align-items:center;gap:10px;padding:14px 14px 10px 20px;flex:none}
+.pph h3{margin:0;font-size:17px}
+.pptop{padding:0 20px 10px;display:flex;flex-direction:column;gap:8px;flex:none;border-bottom:1px solid var(--line)}
+.ppfl{display:flex;flex-wrap:wrap;gap:6px}
+.ppfl select{width:auto;flex:1 1 130px;min-width:0;font-size:13.5px;padding:6px 28px 6px 10px}
+.ppfl select.on{border-color:var(--pri);color:var(--pri);font-weight:600}
+.ppt{display:flex;align-items:center;gap:12px;font-size:13px;min-height:28px}
+.ppsel{font-size:12.5px;padding:4px 10px}
+.lnk{border:0;background:none;color:var(--pri);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:2px}
+.ppl{flex:1;overflow:auto;padding:4px 10px 10px;overscroll-behavior:contain}
+.ppg{display:flex;gap:8px;align-items:baseline;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);padding:12px 10px 4px;position:sticky;top:-4px;background:var(--card);z-index:1}
+.ppg .mut{font-weight:500}
+.ppr{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:8px 10px;border-radius:9px;cursor:pointer}
+.ppr:hover{background:var(--chip)}
+.ppr.on{background:color-mix(in srgb,var(--pri) 8%,transparent)}
+.ppr .fdcb svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:3}
+.ppr.on .fdcb{background:var(--pri);border-color:var(--pri)}
+.ppx b{font-size:14px}
+.ppx{display:flex;flex-direction:column;min-width:0;gap:0;min-height:0}
+.ppx .mut{font-size:12.5px}
+.ppm{font-size:12px;flex:none;max-width:40%;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body:not(.wide) .ppm{display:none}
+.ppempty{padding:24px 10px;text-align:center;font-size:13.5px}
+.ppf{display:flex;align-items:center;gap:10px;padding:12px 16px;padding-bottom:calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);flex:none}
+.ppf .grow,.pph .grow,.ppr .grow,.urow .grow{flex:1;min-width:0}
+.ppt .grow{flex:1}
+.ppn{font-size:13.5px}
+
+/* v2.23: Settings page */
+.stlay{display:grid;grid-template-columns:232px minmax(0,1fr);gap:28px;align-items:start}
+.stnav{position:sticky;top:84px;display:flex;flex-direction:column;gap:2px}
+body.navl .stnav{top:24px}
+.stng{font-size:12px;font-weight:600;color:var(--mut);padding:14px 12px 6px}
+.stng:first-child{padding-top:2px}
+.stni{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--ink);font:inherit;font-size:14.5px;text-align:left;padding:9px 12px;border-radius:10px;cursor:pointer}
+.stni svg,.stlic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.stni .grow{flex:1;min-width:0}
+.stni:hover{background:var(--chip)}
+.stni.on{background:var(--pri);color:var(--pri-ink);font-weight:600}
+.stnn{font-size:12.5px;color:var(--mut)}
+.stni.on .stnn{color:color-mix(in srgb,var(--pri-ink) 75%,transparent)}
+.stsec{min-width:0}
+.sth{display:flex;align-items:flex-start;gap:14px;margin:0 0 16px}
+.sth .grow{flex:1;min-width:0}
+.sth h2{margin:0;font-size:20px;letter-spacing:-.01em}
+.sth p{margin:3px 0 0;color:var(--mut);font-size:14px}
+.sthb{flex:none;display:flex;gap:8px}
+.sttabs{margin-bottom:12px}
+.sttw{max-height:none}
+.stt td{font-size:14px;padding:12px 14px}
+.stt th{padding:11px 14px;cursor:default}
+.stt th:hover{color:inherit}
+.stt th.num,.stt td.num{text-align:right;width:96px}
+.stt tbody tr[data-act]{cursor:pointer}
+.stt tbody tr[data-act]:hover td{background:color-mix(in srgb,var(--acc) 4%,var(--card))}
+.stt tbody tr:last-child td{border-bottom:0}
+.stt .nw{white-space:nowrap}
+.stn{display:flex;align-items:center;gap:10px;min-width:0}
+.stn .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.stn .mkd{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.stsm{font-size:12.5px}
+.stnone{text-align:center;color:var(--mut);padding:28px 14px!important}
+.stb{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:7px;background:var(--chip);color:var(--mut);white-space:nowrap}
+.stb.acc{background:color-mix(in srgb,var(--pri) 11%,transparent);color:var(--pri)}
+.stb.ok{background:color-mix(in srgb,var(--ok) 13%,transparent);color:color-mix(in srgb,var(--ok) 80%,var(--ink))}
+.stb.warn{background:color-mix(in srgb,var(--warn) 16%,transparent);color:color-mix(in srgb,var(--warn) 70%,var(--ink))}
+.utbl select{width:auto;min-width:132px;padding:6px 28px 6px 10px;font-size:14px}
+.utbl .uinfo b{font-size:14.5px}
+.stmc{width:52px;text-align:right}
+.rmb{border:0;background:none;color:var(--mut);font-weight:800;letter-spacing:1px;padding:4px 8px;border-radius:8px;cursor:pointer}
+.rmb:hover{background:var(--chip);color:var(--ink)}
+.ursm{position:fixed;z-index:46;width:270px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 34px rgba(20,25,35,.2);padding:6px;animation:fade .12s}
+.ursm .mi{display:flex;align-items:flex-start;gap:10px;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:9px 10px;border-radius:8px;font-size:14px;cursor:pointer}
+.ursm .mi:hover:not(:disabled){background:var(--chip)}
+.ursm .mi .grow{display:flex;flex-direction:column;gap:1px;text-align:left}
+.ursm .mi .mut{font-size:12.5px;font-weight:400}
+.ursm .mi:disabled{opacity:.55;cursor:not-allowed}
+.ursm .mi.dangert b{color:var(--bad)}
+.strc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.strcc{margin:0;padding:12px 14px;display:flex;flex-direction:column;gap:3px;font-size:13px}
+.strcc b{font-size:14px}
+.stnote{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--pri) 6%,var(--card));border:1px solid color-mix(in srgb,var(--pri) 18%,var(--line));border-radius:12px;padding:12px 14px;font-size:13.5px;margin-top:14px;line-height:1.5}
+.stnote svg{width:18px;height:18px;fill:none;stroke:var(--pri);stroke-width:1.8;stroke-linecap:round;flex:none;margin-top:1px}
+.stg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.stc{margin:0;padding:18px}
+.stc h3{margin:0 0 4px;font-size:16px}
+.stc>p.mut,.stc .grow>p.mut{margin:0 0 14px;font-size:13.5px}
+.stc form .btn.pri{margin-top:4px}
+.sttiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sttiles.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sttile{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 8px 10px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;gap:8px;text-align:center}
+.sttile:hover{border-color:var(--mut)}
+.sttile.on{border-color:var(--pri);color:var(--pri);box-shadow:0 0 0 1px var(--pri) inset}
+.stpv{height:60px;border-radius:8px;border:1px solid var(--line);display:flex;overflow:hidden;background:color-mix(in srgb,var(--chip) 50%,var(--card))}
+.stpv i{flex:1;display:block}
+.stpv .pvtop{flex:none;height:12px;width:100%;align-self:flex-start;background:color-mix(in srgb,var(--pri) 18%,var(--card))}
+.stpv .pvleft{flex:none;width:22px;background:#0B1424}
+.stacc{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.stacc .grow{flex:1;min-width:0}
+.stacc b{font-size:16px;word-break:break-all}
+.stav{width:48px;height:48px;font-size:16px;cursor:default}
+.stkv{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px 12px;font-size:14px;align-items:baseline}
+.stkv>span{color:var(--mut)}
+.stdz{display:flex;align-items:center;gap:16px;margin-top:14px;border-color:color-mix(in srgb,var(--bad) 30%,var(--line))}
+.stdz .grow{flex:1}
+.stdz p.mut{margin:0!important}
+.stbk{border:0;background:none;color:var(--pri);font:inherit;font-weight:600;font-size:15px;padding:2px 0;margin:0 0 12px;cursor:pointer}
+.stlg{font-size:12.5px;font-weight:600;color:var(--mut);margin:16px 4px 6px}
+.stlg:first-child{margin-top:0}
+.stlc{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stli{display:flex;align-items:center;gap:12px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;text-align:left;padding:12px 14px;cursor:pointer}
+.stli:last-child{border-bottom:0}
+.stli .grow{flex:1}
+.stlic{width:32px;height:32px;border-radius:9px;background:var(--chip);display:flex;align-items:center;justify-content:center;flex:none}
+.stlm{font-size:13.5px}
+.stchev{color:var(--mut);font-size:20px;line-height:1;margin-left:2px}
+body.stsub:not(.wide) .ptitle{display:none}
+body:not(.wide) .stlay{display:block}
+body:not(.wide) .sth{flex-wrap:wrap}
+body:not(.wide) .stt td.stE{display:none}
+@media (max-width:1180px){.strc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body:not(.wide) .stg2{grid-template-columns:1fr}
+body:not(.wide) .sth h2{font-size:22px}
+body:not(.wide) .sttabs{flex-wrap:nowrap;overflow-x:auto}
+body:not(.wide) .sttabs .itab{flex:none;padding:7px 12px;font-size:13.5px}
+body:not(.wide) .strc{grid-template-columns:1fr}
+body:not(.wide) .stdz{flex-direction:column;align-items:stretch}
+body:not(.wide) .stt thead{display:none}
+body:not(.wide) .stt,body:not(.wide) .stt tbody{display:block}
+body:not(.wide) .stt tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+body:not(.wide) .stt tr:last-child{border-bottom:0}
+body:not(.wide) .stt td{display:block;border:0;padding:0;width:auto!important;text-align:left!important;font-size:13.5px}
+body:not(.wide) .stt td:first-child{flex:1 1 100%;font-size:14.5px}
+body:not(.wide) .stt td.num::after{content:attr(data-l)}
+body:not(.wide) .utbl td:first-child{flex:1 1 calc(100% - 50px)}
+body:not(.wide) .utbl td.stmc{order:-1;margin-left:auto;flex:none;position:absolute;right:10px}
+body:not(.wide) .utbl tr{position:relative;padding-right:44px}
+body:not(.wide) .utbl select{min-width:0;padding:5px 26px 5px 9px;font-size:13.5px}
+body:not(.wide) .sttw{border-radius:14px}
 </style>
 </head>
 <body>
@@ -1363,7 +1596,7 @@ select:disabled{opacity:.6;cursor:not-allowed}
 <div id="toast"></div>
 <script>
 /* App version: bump on every delivered change (major.minor.patch) and add a line to Version history in HANDOFF.md */
-const APP_VERSION='2.19.0',APP_BUILD='2026-11-30';
+const APP_VERSION='2.23.0',APP_BUILD='2026-12-02';
 /* =====================================================================
    CONFIG — paste your Supabase project URL and anon (public) key here.
    Leave blank to run in Demo mode (sample data stored on this device),
@@ -1458,7 +1691,7 @@ function needsMig(cp){
   return ['nrnd','ltb','eol'].includes(phase(p))||!!cp.transition_id;
 }
 function toast(msg){const t=$('#toast');t.innerHTML=`<div class="toast">${esc(msg)}</div>`;clearTimeout(toast.h);toast.h=setTimeout(()=>t.innerHTML='',2600)}
-function errMsg(e){let m=e?.message||String(e);if(/family_id|product_families|default_product_id/i.test(m))return'The database needs 16_product_families.sql before product families can be saved.';if(/na_sections|pricing_model|billing_period|renewal_price|products_category_check|size_basis_check/i.test(m))return'The database needs 11_na_service_pricing.sql before this can be saved (Not applicable sections, pricing model, the Service category or a one-time idea value).';if(/'(owner|progress)' column|column .*(owner|progress)/i.test(m)&&!/ideas/i.test(m))return'The database needs 10_owner_progress.sql before owners and progress can be saved.';if(/'photo' column|column .*photo/i.test(m))return'The database needs 09_product_photos.sql before photos can be saved.';if(/schema/i.test(m)&&/must be one of|not exposed|Invalid schema/i.test(m))m+=' — add "roadmap" to Exposed schemas in Supabase API settings.';return m}
+function errMsg(e){let m=e?.message||String(e);if(/admin_members|admin_save_member|admin_remove_member|admin_set_password|is_admin/i.test(m)&&/find|exist|schema cache/i.test(m))return'The database needs 20_user_admin.sql before you can manage users here.';if(/family_id|product_families|default_product_id/i.test(m))return'The database needs 16_product_families.sql before product families can be saved.';if(/na_sections|pricing_model|billing_period|renewal_price|products_category_check|size_basis_check/i.test(m))return'The database needs 11_na_service_pricing.sql before this can be saved (Not applicable sections, pricing model, the Service category or a one-time idea value).';if(/'(owner|progress)' column|column .*(owner|progress)/i.test(m)&&!/ideas/i.test(m))return'The database needs 10_owner_progress.sql before owners and progress can be saved.';if(/'photo' column|column .*photo/i.test(m))return'The database needs 09_product_photos.sql before photos can be saved.';if(/schema/i.test(m)&&/must be one of|not exposed|Invalid schema/i.test(m))m+=' — add "roadmap" to Exposed schemas in Supabase API settings.';return m}
 
 /* ---------- data layer (Supabase or local demo) ---------- */
 function cfg(){let s={};try{s=JSON.parse(localStorage.getItem('rm_cfg')||'{}')}catch(e){}return{url:CONFIG.SUPABASE_URL||s.url||'',key:CONFIG.SUPABASE_ANON_KEY||s.key||'',hard:!!CONFIG.SUPABASE_URL}}
@@ -1592,6 +1825,15 @@ const IFACES=['CAN','Ethernet','Automotive Ethernet (T1)','RS232','RS485','LIN',
 /* ---------- per-product development roadmap (Gantt) ---------- */
 const DEVK=[{k:'feature',l:'Feature',c:'#2563eb'},{k:'maintenance',l:'Maintenance',c:'#d97706'},{k:'test',l:'Test',c:'#8b5cf6'}];
 const DEVS=[{k:'planned',l:'Planned'},{k:'in_progress',l:'In progress'},{k:'done',l:'Done'},{k:'at_risk',l:'At risk'},{k:'cancelled',l:'Cancelled'}];
+/* v2.21: ideas linked to a product (directly, to any variant of its family, or through one of its development roadmap entries) */
+function prodIdeas(p){
+  const ids=new Set(famOf(p)?famVars(famOf(p)).map(v=>v.id):[p.id]),dv=new Map((S.data.dev_items||[]).filter(x=>ids.has(x.product_id)).map(x=>[x.id,x]));
+  const m=new Map();(S.data.idea_links||[]).forEach(l=>{const via=l.kind==='product'&&ids.has(l.target_id)?null:l.kind==='dev_item'&&dv.has(l.target_id)?dv.get(l.target_id):undefined;if(via===undefined)return;
+    const i=ideaById(l.idea_id);if(!i)return;const e=m.get(i.id)||{i,via:[]};if(via)e.via.push(via);m.set(i.id,e)});
+  if(!m.size)return'';
+  const L=[...m.values()].sort((a,b)=>String(b.i.updated_at||b.i.created_at).localeCompare(String(a.i.updated_at||a.i.created_at)));
+  return`<div class="sec"><h2>Ideas · ${L.length}</h2></div><div class="card pideas">${L.map(({i,via})=>`<div class="ev" data-act="idea" data-id="${i.id}"><div class="grow"><b>${esc(i.title)}</b><div class="mut ichips">${catChip(i)}</div>${via.length?`<div class="mut ivia">Via roadmap entry: ${via.map(x=>esc(x.title)).join(', ')}</div>`:''}</div><span class="ist">${iBadge(i.status)}</span></div>`).join('')}</div>`;
+}
 function gantt(p){
   const items=(S.data.dev_items||[]).filter(x=>x.product_id===p.id&&x.start_date&&x.end_date);
   const add=lk(`<button class="btn ghost sm" data-act="new" data-arg="dev_items" data-def="${esc(JSON.stringify({product_id:p.id}))}">+ Add entry</button>`);
@@ -1797,7 +2039,7 @@ const ICONS={roadmap:'<path d="M12 3 21 8l-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/
 const TITLES={roadmap:'Portfolio',products:'Products',transitions:'Transitions',ideas:'Ideas',compare:'Compare',customers:'Customers',more:'Settings'};
 const SUBS={roadmap:'Analyze portfolio health, lifecycle coverage, and upcoming product transitions.',products:'Your product catalog, lifecycle stages and missing data.',
   transitions:'Track product transitions, replacements and migration plans across the portfolio.',ideas:'Capture, evaluate, and prioritize future product opportunities.',
-  compare:'Evaluate two or more products side by side: specifications, lifecycle and key differences.',customers:'Customers and the products they use.',more:'Your account, suppliers, markets, events and data connection.'};
+  compare:'Evaluate two or more products side by side: specifications, lifecycle and key differences.',customers:'Customers and the products they use.',more:'Your account, team and portfolio data.'};
 const NAV=['roadmap','products','transitions','ideas','compare'];
 const navTabs=()=>isContrib()?['ideas']:NAV;
 const allowedTabs=()=>[...navTabs(),'more',...(isContrib()?[]:['customers'])];
@@ -1846,7 +2088,8 @@ function renderAll(){
     ${solo?'':`<nav class="tnav">${navTabs().map(tabBtn).join('')}</nav>`}<span class="hsp"></span>
     ${S.mode==='demo'?'<span class="tag">Demo</span>':''}
     ${S.mode==='live'?'<button class="btn ghost" data-act="refresh" aria-label="Refresh">↻ Sync</button>':''}
-    <button class="avatar" data-act="umenu" aria-label="Account and settings${tempPw()?' (set your own password)':''}" title="${esc(S.mode==='live'?S.user?.email||'':'Demo mode')}">${esc(initials())}${tempPw()?'<i class="avdot"></i>':''}</button></header>
+    <button class="hgear ${S.tab==='more'?'on':''}" data-act="tab" data-arg="more" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24">${ICO_GEAR}</svg></button>
+    <button class="avatar" data-act="umenu" aria-label="Account${tempPw()?' (set your own password)':''}" title="${esc(S.mode==='live'?S.user?.email||'':'Demo mode')}">${esc(initials())}${tempPw()?'<i class="avdot"></i>':''}</button></header>
     <main id="main"></main>
     ${solo?'':`<nav class="tabs"><button class="brand sbrand" data-act="tab" data-arg="${home}" aria-label="Portfolium home">${LOGO}<span>Portfolium</span></button>${navTabs().map(tabBtn).join('')}</nav>`}
     <div id="umenu"></div>`;
@@ -1855,13 +2098,15 @@ function renderAll(){
 function renderMain(){
   saveTl();
   const m=$('#main');if(!m)return;
+  document.body.classList.toggle('stsub',S.tab==='more'&&!!S.stOpen);
   const act=titleActions();
   m.innerHTML=`<div class="ptitle"><div><h1>${TITLES[S.tab]}</h1><p>${SUBS[S.tab]||''}</p></div>${act?`<div class="pact">${act}</div>`:''}</div>`+({roadmap:viewRoadmap,ideas:viewIdeas,products:viewProducts,compare:viewCompare,transitions:viewTransitions,customers:viewCustomers,more:viewMore})[S.tab]();
   restoreTl();
   if(S.updr&&S.tab==='roadmap')renderUp();
   flashNew();
 }
-/* user menu (initials, top right): settings, customers, menu position, sign out */
+/* user menu (initials, top right): appearance, customers, menu position, sign out. Settings has its own gear button (v2.22) */
+const ICO_GEAR='<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>';
 const menuPos=()=>`<div class="segc vsw" style="min-width:0"><button class="${S.nav!=='left'?'on':''}" data-act="navpos" data-arg="top">Menu on top</button><button class="${S.nav==='left'?'on':''}" data-act="navpos" data-arg="left">Menu on the left</button></div>`;
 function umenuHTML(){
   const mi=(act,arg,ico,l)=>`<button class="mi" data-act="${act}" ${arg?`data-arg="${arg}"`:''}><svg viewBox="0 0 24 24">${ICONS[ico]}</svg>${l}</button>`;
@@ -1870,9 +2115,9 @@ function umenuHTML(){
     ${tempPw()?`<button class="mi upw" data-act="gopw"><span class="upwi">🔑</span><span class="grow"><b>Set your own password</b><span class="mut">You're using a temporary password</span></span></button>`:''}
     <div class="ml">Appearance</div>${themePick()}
     ${wide()&&!document.body.classList.contains('solo')?`<div class="ml">Menu position</div>${menuPos()}`:''}
-    ${mi('tab','more','more','Settings')}${isContrib()?'':mi('tab','customers','customers','Customers')}${S.mode==='live'?mi('signout','','signout','Sign out')+`<div class="uver">Portfolium v${APP_VERSION} · ${fmt(APP_BUILD)}<br><span class="lvs ${LIVE.on?'on':''}">${LIVE.on?'● Live updates on':'○ Live updates off (reload to see others\' changes)'}</span></div>`:''}</div>`;
+    ${isContrib()?'':mi('tab','customers','customers','Customers')}${S.mode==='live'?mi('signout','','signout','Sign out')+`<div class="uver">Portfolium v${APP_VERSION} · ${fmt(APP_BUILD)}<br><span class="lvs ${LIVE.on?'on':''}">${LIVE.on?'● Live updates on':'○ Live updates off (reload to see others\' changes)'}</span></div>`:''}</div>`;
 }
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(S.fd)return A.fdcancel();if(S.hpop)return A.hpclose();if(S.updr&&!S.stack.length)return A.upclose();if(S.hdet&&!S.stack.length)return A.hdclose();if(S.rmmenu)return A.rmmclose();if(S.stack.length&&!S.fpop&&!S.cxpop&&!S.tvpop&&!S.tvmenu&&!S.ipop&&!S.imenu){e.preventDefault();return A.back()}if($('#umenu')?.innerHTML)$('#umenu').innerHTML='';if(S.fpop)A.fpclose();if(S.ipop)A.ipclose();if(S.cxpop)A.cxclose();if(S.tvpop)A.tvpclose();if(S.tvmenu)A.tvmclose();if(S.imenu)imClose()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(S.urm)return urmClose();if(S.ppk){e.preventDefault();return A.ppclose()}if(S.xp&&!S.stack.length)return A.xpclose();if(S.fd)return A.fdcancel();if(S.hpop)return A.hpclose();if(S.updr&&!S.stack.length)return A.upclose();if(S.hdet&&!S.stack.length)return A.hdclose();if(S.rmmenu)return A.rmmclose();if(S.stack.length&&!S.fpop&&!S.cxpop&&!S.tvpop&&!S.tvmenu&&!S.ipop&&!S.imenu){e.preventDefault();return A.back()}if($('#umenu')?.innerHTML)$('#umenu').innerHTML='';if(S.fpop)A.fpclose();if(S.ipop)A.ipclose();if(S.cxpop)A.cxclose();if(S.tvpop)A.tvpclose();if(S.tvmenu)A.tvmclose();if(S.imenu)imClose()});
 
 /* ---------- shared filters (Portfolio + Products) ---------- */
 const PHC={dev:LC.development.c,pipeline:LC.evaluating.c,active:LC.active.c,phasing:LC.nrnd.c,ltb:LC.ltb.c,eol:LC.eol.c,rejected:LC.rejected.c};
@@ -1979,12 +2224,12 @@ function kpis(){
 
 /* ---------- Portfolio & Products pages ---------- */
 function viewRoadmap(){
-  const banners=`${S.mode==='demo'?`<div class="banner">You're viewing sample data on this device. Connect Supabase in <b data-act="tab" data-arg="more" style="text-decoration:underline">Settings</b> to share with your team.</div>`:''}`;
+  const banners=`${S.mode==='demo'?`<div class="banner">You're viewing sample data on this device. Connect Supabase in <b data-act="stgo" data-arg="data" style="text-decoration:underline">Settings</b> to share with your team.</div>`:''}`;
   if(S.tab==='roadmap')return`${banners}<div id="kpis" class="pfs">${kpis()}</div><section class="card plcard"><div class="plh"><span class="plhi">${ic(I.mkt)}</span><div class="plt"><h2>Product lifecycle</h2><p class="mut">View products across their lifecycle, key dates, and upcoming transitions.</p></div>${rmSwitch()}</div>${pfBar()}<div id="results">${roadmapResults()}</div></section><div id="rmmenu"></div><div id="pfpop"></div><div id="updr"></div><div id="hdr"></div>`;
   return`${banners}${toolbar()}<div id="results">${roadmapResults()}</div><div id="rmmenu"></div>`+fab('products');
 }
 function viewProducts(){return viewRoadmap()}
-const titleActions=()=>S.tab==='products'?`<button class="btn tb" data-act="csv">${ic(I.dl)} Export CSV</button>${lk(`<button class="btn pri ibtn" data-act="new" data-arg="products">${ic('<path d="M12 5v14M5 12h14"/>')} Create product</button>`)}`
+const titleActions=()=>S.tab==='roadmap'||S.tab==='compare'?xpBtn():S.tab==='products'?`<button class="btn tb" data-act="csv">${ic(I.dl)} Export CSV</button>${lk(`<button class="btn pri ibtn" data-act="new" data-arg="products">${ic('<path d="M12 5v14M5 12h14"/>')} Create product</button>`)}`
   :S.tab==='ideas'?`<button class="btn pri ibtn" data-act="ideanew">${ic('<path d="M12 5v14M5 12h14"/>')} Create idea</button>`
   :S.tab==='transitions'?`<button class="btn tb" data-act="tvcsv">${ic(I.dl)} Export</button>${lk(`<button class="btn pri ibtn" data-act="new" data-arg="transitions">${ic('<path d="M12 5v14M5 12h14"/>')} Create transition</button>`)}`:'';
 const HZ=[['12','Next 12 months',4],['24','Next 2 years',6],['36','Next 3 years',6],['60','Next 5 years',12],['all','All dates',0]];
@@ -2021,6 +2266,259 @@ function topN(map,n,labelOf){
   return{top,rest};
 }
 const hcard=(title,info,body,cls='')=>`<section class="card hcard ${cls}"><h3>${title}${info?`<span class="hinfo" title="${esc(info)}">i</span>`:''}</h3>${body}</section>`;
+
+/* ---------- v2.20: Export report. One panel for every page; each page gives its options (XP_OPTS), the product list (xpItems) and the report body (xpBody).
+   The PDF is made by the browser's print dialog ("Save as PDF") from a print-only document in a hidden frame, so text stays sharp. ---------- */
+const ICO_PDF='<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>';
+const XP_PAGES={timeline:'Portfolio timeline',compare:'Product comparison'};
+const XP_OPTS={
+  timeline:[
+    {g:'Row details',items:[['pn','Part numbers / variants',1],['sup','Supplier',1],['stage','Lifecycle stage',1],['mkt','Markets',0],['own','Owner',0],['nm','Next milestone',0]]},
+    {g:'On the timeline',items:[['bars','Lifecycle bars',1],['today','Today line',1],['d_rel','Release date',1],['d_onb','Onboarding date',1],['d_nrnd','Phasing out (NRND) date',1],['d_ltb','Last-time buy date',1],['d_eol','End of life date',1],['dlab','Write the date next to each marker',1],['ev_ms','Milestone and release events',0],['ev_ot','Other events (PCN, announcements, notes)',0],['dev','Development roadmap lanes',0]]},
+    {g:'Report extras',items:[['grp','Keep the grouping from the page',1],['legend','Legend',1],['flt','Applied filters',1],['table','Table of key dates (at the end)',0]]}],
+  compare:[
+    {g:'Summary rows',items:[['s_lc','Lifecycle stage',1],['s_cat','Category',1],['s_sup','Supplier',1],['s_health','Health',1],['s_caps','Capabilities',1],['s_risks','Key risks',1],['s_met','Key metrics',1],['s_dates','Key dates',1]]},
+    {g:'Details',items:[['d_specs','Specifications',0],['d_lifecycle','Lifecycle & roadmap',0],['d_pricing','Pricing (list price only)',0],['d_notes','Notes & links',0],['life','Lifecycle chart',1]]},
+    {g:'Report extras',items:[['photo','Product photos',1],['diff','Differences only (in Details)',0]]}]};
+const XP_DM=[['d_rel','supplier_release_date','Release','#60A5FA'],['d_onb','onboard_date','Onboarding','#2563EB'],['d_nrnd','nrnd_date','Phasing out','#F59E0B'],['d_ltb','ltb_date','Last-time buy','#DC2626'],['d_eol','eol_date','End of life','#6B7280']];
+const XP_PAPER={letter:[816,1056],a4:[794,1123]};
+const xpBtn=()=>`<button class="btn tb" id="xpbtn" data-act="xpopen" ${S.tab==='roadmap'&&S.rmView!=='timeline'?'disabled title="For now, a report can be made from the Timeline view"':'title="Make a PDF of this view and choose what it shows"'}>${ic(ICO_PDF)} Export report</button>`;
+const xpPage=()=>S.tab==='compare'?'compare':S.tab==='roadmap'&&S.rmView==='timeline'?'timeline':null;
+function xpItems(page=S.xp?.page){return page==='compare'?cmpCols():page==='timeline'?filtered():[]}
+const xpSel=()=>xpItems().filter(p=>!S.xp.ex.has(p.id));
+function xpSaved(){try{return JSON.parse(localStorage.getItem('pf_export')||'{}')}catch(e){return{}}}
+function xpSave(){try{const a=xpSaved(),old=a[S.xp.page]||{};a[S.xp.page]={o:S.xp.o,paper:S.xp.paper,orient:S.xp._or?S.xp.orient:old.orient};localStorage.setItem('pf_export',JSON.stringify(a))}catch(e){}}
+function xpOpen(){
+  const page=xpPage();if(!page)return toast('Switch to the Timeline view to make a report.');
+  const L=xpItems(page);if(!L.length)return toast(page==='compare'?'Add products to compare first.':'No products match these filters.');
+  const sv=xpSaved()[page]||{},o={};XP_OPTS[page].forEach(g=>g.items.forEach(([k,,v])=>o[k]=sv.o&&k in sv.o?sv.o[k]:!!v));
+  if(page==='timeline'&&!(sv.o&&'dev' in sv.o))o.dev=!!S.det?.dev;
+  if(page==='compare')o.diff=!!S.cmp.diff;
+  const title=page==='compare'?`Product comparison – ${L.slice(0,4).map(p=>p.part_number).join(', ')}${L.length>4?` +${L.length-4}`:''}`:`Product lifecycle – ${L.length} product${L.length>1?'s':''}`;
+  S.xp={page,o,ex:new Set(),title,note:'',paper:sv.paper||'letter',orient:sv.orient||(page==='compare'&&L.length<=3?'portrait':'landscape'),hz:page==='timeline'?(S.hz||'24'):''};
+  renderXp();
+}
+function renderXp(){
+  let el=document.getElementById('xpr');if(!el){el=document.createElement('div');el.id='xpr';document.body.appendChild(el)}
+  const P=S.xp;document.body.classList.toggle('fdlock',!!P);if(!P){el.innerHTML='';return}
+  const L=xpItems(),n=L.length-L.filter(p=>P.ex.has(p.id)).length,o=P.o;
+  const cb=(k,l)=>`<label class="xpc"><input type="checkbox" data-xpo="${k}" ${o[k]?'checked':''}><span>${esc(l)}</span></label>`;
+  const groups=XP_OPTS[P.page].map(g=>`<section class="xps"><h4>${esc(g.g)}</h4>${g.items.filter(([k])=>!(k==='grp'&&(!S.f.group||S.f.group==='none'))).map(([k,l])=>cb(k,k==='grp'?`${l} (by ${(GROUPS.find(x=>x[0]===S.f.group)||[,''])[1].toLowerCase()})`:l)).join('')}</section>`).join('');
+  const prods=`<section class="xps"><h4>${P.page==='compare'?'Products':'Products'} <span class="mut" id="xpcnt">${n} of ${L.length}</span><span class="grow"></span><button class="btn ghost sm" data-act="xpall" data-arg="1">All</button><button class="btn ghost sm" data-act="xpall" data-arg="0">None</button></h4>
+    <div class="xpl">${L.map(p=>`<label class="xpc"><input type="checkbox" data-xpp="${p.id}" ${P.ex.has(p.id)?'':'checked'}><span><b>${esc(p.part_number)}</b> <span class="mut">${esc(p.name||'')}</span></span></label>`).join('')}</div></section>`;
+  const rng=P.page==='timeline'?`<section class="xps"><h4>Time range</h4><select data-xp="hz">${HZ.map(([k,l])=>`<option value="${k}" ${P.hz===k?'selected':''}>${l}</option>`).join('')}</select></section>`:'';
+  el.innerHTML=`<div class="xpbg" data-act="xpclose"></div><aside class="xpr" role="dialog" aria-modal="true" aria-label="Export report">
+    <header class="xph"><span class="xphi">${ic(ICO_PDF)}</span><div class="grow"><h3>Export report</h3><span class="mut">${XP_PAGES[P.page]} · PDF</span></div><button class="xbtn" data-act="xpclose" aria-label="Close">${ic('<path d="M6 6l12 12M18 6 6 18"/>')}</button></header>
+    <div class="xpbody"><div class="xpopts">
+      <section class="xps"><h4>Report</h4><label class="xpf"><span>Title</span><input data-xp="title" value="${esc(P.title)}" maxlength="120"></label>
+        <label class="xpf"><span>Note <i class="mut">(optional, shown under the title)</i></span><textarea data-xp="note" rows="2" maxlength="600" placeholder="e.g. Prepared for ACME Ag, quote 2026-118">${esc(P.note)}</textarea></label>
+        <div class="xprow"><label class="xpf"><span>Paper</span><select data-xp="paper"><option value="letter" ${P.paper==='letter'?'selected':''}>Letter</option><option value="a4" ${P.paper==='a4'?'selected':''}>A4</option></select></label>
+        <div class="xpf"><span>Orientation</span><div class="segc xpseg"><button class="${P.orient==='landscape'?'on':''}" data-act="xpor" data-arg="landscape">Landscape</button><button class="${P.orient==='portrait'?'on':''}" data-act="xpor" data-arg="portrait">Portrait</button></div></div></div></section>
+      ${rng}${prods}${groups}
+      ${P.page==='compare'?'<p class="mut xpnote">Our cost and margin are never included in a report.</p>':''}
+    </div><div class="xpprev"><div class="xpph"><b>Preview</b><span class="mut">Page breaks are set when the PDF is created</span></div><div class="xppw"><div class="xppbox"><iframe id="xpif" title="Report preview" tabindex="-1"></iframe></div></div></div></div>
+    <footer class="xpft"><span class="mut grow" id="xpfn">${n} product${n===1?'':'s'}</span><button class="btn tb" data-act="xpclose">Cancel</button><button class="btn pri" data-act="xpprint" ${n?'':'disabled'}>${ic(ICO_PDF)} Create PDF</button></footer></aside>`;
+  xpPreview(true);
+}
+let xpT=0;
+function xpPreview(now){clearTimeout(xpT);xpT=setTimeout(()=>{const f=$('#xpif');if(!f||!S.xp)return;
+  f.onload=()=>xpFit();f.srcdoc=xpDoc(true)},now?0:220)}
+function xpFit(){const f=$('#xpif');if(!f||!S.xp)return;const doc=f.contentDocument;if(!doc)return;
+  const [pw0,ph0]=XP_PAPER[S.xp.paper],pw=S.xp.orient==='landscape'?ph0:pw0;f.style.width=pw+'px';
+  const h=Math.max(doc.documentElement.scrollHeight,doc.body?.scrollHeight||0);f.style.height=h+'px';
+  const box=f.parentElement,wrap=box.parentElement,sc=Math.min(1,(wrap.clientWidth-28)/pw);
+  f.style.transform=`scale(${sc})`;box.style.width=pw*sc+'px';box.style.height=h*sc+'px'}
+function xpUpd(){const L=xpItems(),n=L.filter(p=>!S.xp.ex.has(p.id)).length;const c=$('#xpcnt');if(c)c.textContent=`${n} of ${L.length}`;
+  const f=$('#xpfn');if(f)f.textContent=`${n} product${n===1?'':'s'}`;const b=$('.xpft .btn.pri');if(b)b.disabled=!n;xpPreview()}
+document.addEventListener('input',e=>{const t=e.target;if(!S.xp||!t.closest?.('#xpr'))return;
+  if(t.dataset.xp){S.xp[t.dataset.xp]=t.value;if(t.dataset.xp==='paper')xpSave();xpPreview(t.tagName==='SELECT')}});
+document.addEventListener('change',e=>{const t=e.target;if(!S.xp||!t.closest?.('#xpr'))return;
+  if(t.dataset.xpo){S.xp.o[t.dataset.xpo]=t.checked;xpSave();xpPreview(true)}
+  else if(t.dataset.xpp){t.checked?S.xp.ex.delete(t.dataset.xpp):S.xp.ex.add(t.dataset.xpp);xpUpd()}});
+addEventListener('resize',()=>{if(S.xp)xpFit()});
+/* print */
+function xpPrint(){
+  if(!S.xp||!xpSel().length)return;const html=xpDoc(false),title=(S.xp.title||'Portfolium report').trim();
+  let f=document.getElementById('xpframe');if(f)f.remove();
+  f=document.createElement('iframe');f.id='xpframe';f.setAttribute('aria-hidden','true');f.tabIndex=-1;
+  f.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none';document.body.appendChild(f);
+  const t0=document.title;
+  f.onload=async()=>{const w=f.contentWindow;try{await w.document.fonts?.ready}catch(e){}
+    const imgs=[...w.document.images].filter(i=>!i.complete);await Promise.all(imgs.map(i=>new Promise(r=>{i.onload=i.onerror=r})));
+    document.title=title;const back=()=>{document.title=t0};w.addEventListener('afterprint',back,{once:true});
+    setTimeout(()=>{w.focus();w.print();window.focus();setTimeout(back,3000)},120)};
+  f.srcdoc=html;
+}
+/* ---------- report document ---------- */
+const xpFY=t=>t.toLocaleDateString('en-US',{month:'short',year:'numeric'});
+const xpFD=s=>s?d(s).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'—';
+const xpBadge=k=>{const x=LC[k];return x?`<span class="bd" style="--c:${LCBG[k]||x.c};--k:${LCINK[k]||'#141923'}">${esc(x.l)}</span>`:''};
+function xpFilters(){const out=[];if(S.hsel)out.push(S.hsel.l);if(S.F.q.trim())out.push(`Search “${S.F.q.trim()}”`);
+  FGROUPS.forEach(g=>{if(!S.F[g.k].length)return;const m=new Map(g.opts().map(x=>[x[0],x[1]]));out.push(`${g.l}: ${S.F[g.k].map(v=>m.get(v)||v).join(', ')}`)});
+  const ex=S.xp.ex.size?`${S.xp.ex.size} product${S.xp.ex.size>1?'s':''} left out by hand`:'';
+  return[out.length?out.join(' · '):'No filters: all products',ex].filter(Boolean).join(' · ')}
+function xpDoc(preview){
+  const P=S.xp,[pw0,ph0]=XP_PAPER[P.paper],land=P.orient==='landscape',size=`${P.paper==='a4'?'A4':'letter'} ${P.orient}`;
+  const L=xpSel(),who=S.mode==='live'?(S.user?.email||''):'Demo data';
+  const body=P.page==='compare'?xpCompare(L):xpTimeline(L);
+  const head=`<header class="rh"><div class="brand">${LOGO}<span><b>STW Technic</b> · Portfolium</span></div><h1>${esc(P.title||XP_PAGES[P.page])}</h1>${P.note.trim()?`<p class="note">${esc(P.note.trim()).replace(/\n/g,'<br>')}</p>`:''}
+    <p class="meta">${XP_PAGES[P.page]} · ${L.length} product${L.length===1?'':'s'} · Created ${xpFD(iso(today))}${who?` by ${esc(who)}`:''}</p>
+    ${P.page==='timeline'&&P.o.flt?`<p class="flt"><b>Filters:</b> ${esc(xpFilters())}</p>`:''}</header>`;
+  return`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(P.title||'Portfolium report')}</title><style>${XP_CSS}
+    @page{size:${size};margin:12mm 11mm 14mm;@bottom-left{content:"${String(P.title||'').replace(/[\\"<>]/g,'').slice(0,90)}";font:8pt system-ui,sans-serif;color:#6B7280}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt system-ui,sans-serif;color:#6B7280}}
+    ${preview?`html{background:#E5E7EB}body{width:${land?ph0:pw0}px;box-sizing:border-box;padding:12mm 11mm 14mm;background:#fff;margin:0;min-height:${land?pw0:ph0}px}`:''}</style></head>
+    <body class="${land?'land':'port'}">${head}${body}<footer class="rf">Generated by Portfolium · ${xpFD(iso(today))}</footer></body></html>`;
+}
+const XP_CSS=`@font-face{font-family:"Twemoji Country Flags";unicode-range:U+1F1E6-1F1FF;src:url('https://cdn.jsdelivr.net/npm/country-flag-emoji-polyfill@0.1.10/dist/TwemojiCountryFlags.woff2') format('woff2')}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:9.5pt/1.35 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,"Twemoji Country Flags",sans-serif;color:#141923;margin:0}
+.rh{border-bottom:2px solid #141923;padding-bottom:8px;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:6px;font-size:8.5pt;color:#374151}.brand svg{width:16px;height:16px;color:#141923}
+h1{font-size:17pt;margin:6px 0 2px;letter-spacing:-.01em}
+.note{margin:4px 0;font-size:10pt;color:#1F2937;white-space:normal}
+.meta,.flt{margin:2px 0;font-size:8.5pt;color:#4B5563}.flt b{color:#141923}
+.rf{margin-top:14px;font-size:7.5pt;color:#9CA3AF;text-align:right}
+@media print{.rf{display:none}}
+.bd{display:inline-block;padding:1px 7px;border-radius:999px;font-size:7.5pt;font-weight:700;background:color-mix(in srgb,var(--c) 18%,#fff);color:var(--k);white-space:nowrap}
+.mut{color:#6B7280}
+h2{font-size:11.5pt;margin:16px 0 6px;break-after:avoid}
+table{border-collapse:collapse;width:100%}
+thead{display:table-header-group}
+tr{break-inside:avoid}
+/* timeline */
+.tlx td,.tlx th{padding:0;vertical-align:middle}
+.tlx .lc{width:var(--lw);padding:5px 8px 5px 0;border-bottom:1px solid #E5E7EB}
+.tlx .pn{font-weight:700;font-size:9.5pt}.tlx .pd{color:#4B5563;font-size:8pt}
+.tlx .ln{font-size:7.5pt;color:#4B5563;margin-top:1px}
+.tlx .tc{border-bottom:1px solid #E5E7EB;border-left:1px solid #D1D5DB}
+.trk{position:relative;height:var(--th);overflow:hidden}
+.trk .g{position:absolute;top:0;bottom:0;border-left:1px solid #EEF0F3}.trk .g.y{border-left-color:#D1D5DB}
+.trk .mseg{position:absolute;top:calc(50% - 5px);height:10px;border-radius:5px;display:block}
+.trk .mnd{position:absolute;left:8px;top:calc(50% - 6px);font-size:7.5pt;color:#6B7280;font-style:italic}
+.trk .now{position:absolute;top:0;bottom:0;border-left:1.5px dashed #1D4ED8;z-index:3}
+.dm{position:absolute;top:calc(50% - 5px);width:10px;height:10px;margin-left:-5px;background:var(--c);transform:rotate(45deg);border:1.5px solid #fff;z-index:4}
+.ev{position:absolute;top:calc(50% - 4px);width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--c);border:1.5px solid #fff;z-index:4}
+.dl{position:absolute;font-size:6.8pt;line-height:1;white-space:nowrap;color:#1F2937;z-index:5;transform:translateX(-50%)}
+.dl.up{top:3px}.dl.dn{bottom:3px}
+.dl.l{transform:none}.dl.r{transform:translateX(-100%)}
+.hd th{font-size:7.5pt;font-weight:600;color:#4B5563;text-align:left;border-bottom:1.5px solid #141923;padding:0 0 3px}
+.hd .trk{height:30px}.hd .yl{position:absolute;top:2px;font-weight:700;color:#141923;font-size:8pt}.hd .ml{position:absolute;bottom:3px;font-size:7pt;color:#6B7280}
+.hd .nowl{position:absolute;bottom:2px;transform:translateX(-50%);background:#1D4ED8;color:#fff;font-size:6.5pt;font-weight:700;padding:0 4px;border-radius:6px;z-index:3}
+.grp td{font-weight:700;font-size:9pt;padding:8px 0 4px;border-bottom:1.5px solid #9CA3AF;color:#374151}
+.dvr .lc{font-size:7.5pt;color:#6B7280;padding-left:10px;border-bottom:1px solid #E5E7EB}
+.dvr .trk{background:#F8FAFC}
+.dvb{position:absolute;height:12px;border-radius:3px;font-size:6.5pt;line-height:12px;color:#fff;padding:0 4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dvb.planned{background:color-mix(in srgb,var(--c) 18%,#fff)!important;color:#1F2937;box-shadow:inset 0 0 0 1px var(--c)}
+.dvb.done{opacity:.55}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:7.5pt;color:#374151;break-inside:avoid}
+.leg span{display:inline-flex;align-items:center;gap:5px}
+.leg i{display:inline-block;width:18px;height:8px;border-radius:4px;background:var(--c)}
+.leg i.dmi{width:8px;height:8px;border-radius:0;transform:rotate(45deg)}.leg i.evi{width:8px;height:8px;border-radius:50%}
+.leg i.pl{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 40%,#fff) 0 3px,#fff 3px 6px);box-shadow:inset 0 0 0 1px var(--c)}
+.kdt{font-size:8pt;margin-top:4px}
+.kdt th,.kdt td{border-bottom:1px solid #E5E7EB;padding:4px 6px;text-align:left;vertical-align:top}
+.kdt th{background:#F3F4F6;font-size:7.5pt;color:#374151}
+.kdt td.dt{white-space:nowrap}
+.sect{break-before:auto}
+/* compare */
+.cx{table-layout:fixed;font-size:8.5pt}
+.cx th,.cx td{border-bottom:1px solid #E5E7EB;padding:5px 6px;text-align:left;vertical-align:top;word-wrap:break-word}
+.cx thead th{border-bottom:1.5px solid #141923;vertical-align:bottom}
+.cx .rl{width:var(--rl);font-size:8pt;color:#374151;font-weight:600;background:#F9FAFB}
+.cx .ph{width:44px;height:44px;object-fit:contain;display:block;margin-bottom:4px}
+.cx .cn{font-weight:700;font-size:10pt}.cx .cd{color:#4B5563;font-size:8pt;font-weight:400}
+.cx ul{margin:0;padding-left:13px}.cx li{margin:0 0 1px}
+.cx .sec td{background:#F3F4F6;font-weight:700;font-size:8.5pt;color:#141923;padding:5px 6px}
+.cx .hl{font-weight:700;color:var(--c)}
+.cx .why{display:block;font-size:7.5pt;color:#4B5563}
+.rk{list-style:none;padding:0!important}.rk li{display:flex;gap:5px;align-items:baseline}.rk i{width:6px;height:6px;border-radius:50%;background:var(--c);flex:none;transform:translateY(-1px)}
+.na{color:#9CA3AF;font-style:italic}`;
+/* the timeline track for one product */
+function xpTrack(p,X,o,s,e,grid){
+  let h=grid;
+  if(o.bars)h+=lcBars(p,X);
+  if(o.today&&today>=s&&today<e)h+=`<i class="now" style="left:${X(today)}%"></i>`;
+  const mk=[];
+  XP_DM.forEach(([k,f,l,c])=>{if(!o[k])return;const t=d(p[f]);if(t&&t>=s&&t<e)mk.push({x:X(t),c,l:`${l} ${xpFY(t)}`,dm:1})});
+  (S.data.events||[]).filter(ev=>ev.product_id===p.id&&ev.event_date).forEach(ev=>{const ms=['milestone','release'].includes(ev.kind);if(ms?!o.ev_ms:!o.ev_ot)return;
+    const t=d(ev.event_date);if(t>=s&&t<e)mk.push({x:X(t),c:EVC[ev.kind]||'#64748b',l:`${(ev.title||'').slice(0,28)}${(ev.title||'').length>28?'…':''} · ${xpFY(t)}`,dm:0})});
+  mk.sort((a,b)=>a.x-b.x);
+  mk.forEach((m,i)=>{h+=m.dm?`<i class="dm" style="left:${m.x}%;--c:${m.c}"></i>`:`<i class="ev" style="left:${m.x}%;--c:${m.c}"></i>`;
+    if(o.dlab){const al=m.x<6?'l':m.x>94?'r':'';h+=`<span class="dl ${i%2?'dn':'up'} ${al}" style="left:${m.x}%">${esc(m.l)}</span>`}});
+  return`<div class="trk">${h}</div>`;
+}
+function xpAxis(s,e,X){
+  const months=(e.getFullYear()-s.getFullYear())*12+e.getMonth()-s.getMonth(),MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  let grid='',lab='';
+  for(let m=0;m<months;m++){const t=new Date(s.getFullYear(),s.getMonth()+m,1),x=X(t),mo=t.getMonth();
+    const tick=months<=18?true:months<=48?mo%3===0:mo===0;if(!tick)continue;
+    grid+=`<i class="g ${mo===0?'y':''}" style="left:${x}%"></i>`;
+    if(mo===0||m===0)lab+=`<span class="yl" style="left:calc(${x}% + 3px)">${t.getFullYear()}</span>`;
+    if(months<=18)lab+=`<span class="ml" style="left:calc(${x}% + 3px)">${MS[mo]}</span>`;else if(months<=48)lab+=`<span class="ml" style="left:calc(${x}% + 3px)">Q${mo/3+1}</span>`}
+  return{grid,lab};
+}
+function xpRange(L){const hz=S.xp.hz;if(hz==='all'){const [y0,y1]=tlRange(L);return[new Date(y0,0,1),new Date(y1+1,0,1)]}
+  const n=+hz||24;return[new Date(today.getFullYear(),today.getMonth()-2,1),new Date(today.getFullYear(),today.getMonth()+n+1,1)]}
+function xpTimeline(L){
+  const o=S.xp.o,land=S.xp.orient==='landscape',[s,e]=xpRange(L),X=t=>Math.max(0,Math.min(100,(t-s)/(e-s)*100));
+  const ax=xpAxis(s,e,X),lw=land?230:170,th=o.dlab?44:28;
+  const now=o.today&&today>=s&&today<e?`<span class="nowl" style="left:${X(today)}%">Today</span>`:'';
+  const head=`<thead class="hd"><tr><th class="lc" style="vertical-align:bottom">Product</th><th class="tc"><div class="trk">${ax.grid}${ax.lab}${now}</div></th></tr></thead>`;
+  const row=p=>{const lines=[];
+    if(o.pn){const v=p._vars?p._vars.map(x=>x.part_number+(x===p._vars[0]?' (default)':'')):pnsOf(p).map(x=>x.part_number);if(v.length)lines.push(`${p._vars?'Variants':'Part numbers'}: ${v.slice(0,5).join(', ')}${v.length>5?` +${v.length-5}`:''}`)}
+    const sp=[];if(o.sup&&sup(p))sp.push(`${supFlag(sup(p))}${esc(sup(p).name)}`);if(o.own&&p.owner)sp.push(`Owner: ${esc(ownName(p.owner))}`);
+    if(o.mkt&&(p.markets||[]).length)lines.push(`Markets: ${p.markets.join(', ')}`);
+    const nm=o.nm?nextMs(p):null;
+    let h=`<tr><td class="lc"><div class="pn">${esc(p.part_number)} ${o.stage?xpBadge(phase(p)):''}</div>${p.name?`<div class="pd">${esc(p.name)}</div>`:''}${sp.length?`<div class="ln">${sp.join(' · ')}</div>`:''}${lines.map(x=>`<div class="ln">${esc(x)}</div>`).join('')}${nm?`<div class="ln"><b>Next:</b> ${esc(nm.l)} ${xpFD(nm.date)}</div>`:''}</td><td class="tc">${xpTrack(p,X,o,s,e,ax.grid)}</td></tr>`;
+    if(o.dev){const it=(S.data.dev_items||[]).filter(x=>x.product_id===p.id&&x.status!=='cancelled'&&x.start_date&&x.end_date&&d(x.end_date)>=s&&d(x.start_date)<e).sort((a,b)=>String(a.start_date).localeCompare(b.start_date));
+      if(it.length){const lines2=[];it.forEach(x=>{const a=X(d(x.start_date)),b=Math.max(a+.6,X(new Date(d(x.end_date).getTime()+864e5)));let li=lines2.findIndex(end=>end<=a);if(li<0){li=lines2.length;lines2.push(0)}lines2[li]=b;x._l=li;x._a=a;x._b=b});
+        const H=lines2.length*15+6;h+=`<tr class="dvr"><td class="lc">Development · ${it.length}</td><td class="tc"><div class="trk" style="height:${H}px">${ax.grid}${it.map(x=>`<span class="dvb ${x.status}" style="left:${x._a}%;width:${x._b-x._a}%;top:${3+x._l*15}px;background:${(DEVK.find(k=>k.k===x.kind)||DEVK[0]).c};--c:${(DEVK.find(k=>k.k===x.kind)||DEVK[0]).c}">${x.status==='done'?'✓ ':''}${esc(x.title||'')}</span>`).join('')}</div></td></tr>`}}
+    return h};
+  let rows='';
+  if(o.grp&&S.f.group&&S.f.group!=='none'){const g=groupMap(L);g.keys.forEach(k=>{rows+=`<tr class="grp"><td colspan="2">${esc(k)} <span class="mut">· ${g.map.get(k).length}</span></td></tr>`+g.map.get(k).map(row).join('')})}
+  else rows=L.map(row).join('');
+  const range=`<p class="meta">Time range: ${xpFY(s)} – ${xpFY(new Date(e.getFullYear(),e.getMonth()-1,1))}</p>`;
+  let leg='';
+  if(o.legend){const st=['development','evaluating','active','nrnd','ltb'].map(k=>`<span><i class="${['development','evaluating'].includes(k)?'pl':''}" style="--c:${LC[k].c}"></i>${esc(LC[k].l)}</span>`).join('')+`<span><i style="--c:${LC.eol.c};opacity:.5"></i>After end of life</span>`;
+    const dm=XP_DM.filter(([k])=>o[k]).map(([,,l,c])=>`<span><i class="dmi" style="--c:${c}"></i>${l}</span>`).join('');
+    const ev=(o.ev_ms||o.ev_ot)?`<span><i class="evi" style="--c:#2563eb"></i>Event</span>`:'';
+    const dv=o.dev?DEVK.map(k=>`<span><i style="--c:${k.c};border-radius:2px"></i>Dev: ${k.l}</span>`).join(''):'';
+    leg=`<div class="leg">${o.bars?st:''}${dm}${ev}${o.today?'<span><i style="--c:#1D4ED8;width:2px;border-radius:0"></i>Today</span>':''}${dv}</div>`}
+  let tbl='';
+  if(o.table)tbl=`<section class="sect"><h2>Key dates</h2><table class="kdt"><thead><tr><th>Product</th><th>Stage</th>${KD.map(([,l])=>`<th>${l}</th>`).join('')}<th>Next milestone</th></tr></thead><tbody>${L.map(p=>{const nm=nextMs(p);return`<tr><td><b>${esc(p.part_number)}</b>${p.name?`<br><span class="mut">${esc(p.name)}</span>`:''}</td><td>${xpBadge(phase(p))}</td>${KD.map(([k])=>`<td class="dt">${p[k]?xpFD(p[k]):'<span class="mut">—</span>'}</td>`).join('')}<td>${nm?`${esc(nm.l)}<br><span class="mut">${xpFD(nm.date)}</span>`:'<span class="mut">—</span>'}</td></tr>`}).join('')}</tbody></table></section>`;
+  return`${range}<table class="tlx" style="--lw:${lw}px;--th:${th}px">${head}<tbody>${rows}</tbody></table>${leg}${tbl}`;
+}
+function xpCompare(cols){
+  const o=S.xp.o,n=cols.length,rl=S.xp.orient==='landscape'?150:120;
+  const tr=(l,f)=>`<tr><th class="rl">${esc(l)}</th>${cols.map(p=>`<td>${f(p)}</td>`).join('')}</tr>`;
+  const sec=t=>`<tr class="sec"><td colspan="${n+1}">${esc(t)}</td></tr>`;
+  let h=`<table class="cx" style="--rl:${rl}px"><thead><tr><th class="rl"></th>${cols.map(p=>`<th>${o.photo&&hasPhoto(p)?`<img class="ph" src="${p.photo}" alt="">`:''}<div class="cn">${esc(p.part_number)}</div>${p.name?`<div class="cd">${esc(p.name)}</div>`:''}</th>`).join('')}</tr></thead><tbody>`;
+  const sum=[];
+  if(o.s_lc)sum.push(tr('Lifecycle stage',p=>xpBadge(phase(p))));
+  if(o.s_cat)sum.push(tr('Category',p=>esc(CATS1[p.category]||'—')));
+  if(o.s_sup)sum.push(tr('Supplier',p=>sup(p)?`${supFlag(sup(p))}${esc(sup(p).name)}`:'—'));
+  if(o.s_health)sum.push(tr('Health',p=>{const x=cmpHealth(p);return`<span class="hl" style="--c:${x.c}">${esc(x.l)}</span>${x.why?.length?`<span class="why">${esc(x.why.join(' · '))}</span>`:''}`}));
+  if(o.s_caps)sum.push(tr('Capabilities',p=>{const L=cmpCaps(p);return L.length?`<ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<span class="na">None recorded</span>'}));
+  if(o.s_risks)sum.push(tr('Key risks',p=>{const R=cmpRisks(p);return R.length?`<ul class="rk">${R.map(([l,c])=>`<li><i style="--c:${c}"></i>${esc(l)}</li>`).join('')}</ul>`:'<span class="na">No risks found</span>'}));
+  if(o.s_met){const met=cmpMetrics(cols);met.forEach(([l,g,ap])=>sum.push(tr(l,p=>{const v=g(p);return!v&&!ap(p)?'<span class="na">n/a</span>':v?esc(v):'<span class="na">—</span>'})))}
+  if(o.s_dates)sum.push(tr('Key dates',p=>{const L=KD.filter(([k])=>p[k]).map(([k,l])=>`<li>${l}: ${xpFD(p[k])}</li>`);const nm=nextMs(p);return(L.length?`<ul>${L.join('')}</ul>`:'<span class="na">No dates</span>')+(nm?`<span class="why"><b>Next:</b> ${esc(nm.l)} ${xpFD(nm.date)}</span>`:'')}));
+  if(sum.length)h+=sec('Summary')+sum.join('');
+  const want=['specs','lifecycle','pricing','notes'].filter(k=>o['d_'+k]);
+  if(want.length){const sv=S.cmp.diff;S.cmp.diff=!!o.diff;let M;try{M=cmpModel(cols)}finally{S.cmp.diff=sv}
+    let cur=null;M.rows.forEach(r=>{if(r.sec){cur=want.includes(r.sec)?r.sec:null;if(cur)h+=sec(r.t+(o.diff?' (differences only)':''));return}
+      if(!cur||r.sub!==undefined&&!r.label){if(cur&&r.sub)h+=`<tr><th class="rl" colspan="${n+1}" style="background:#fff;color:#6B7280">${esc(r.sub)}</th></tr>`;return}
+      if(r.tl||['Our cost','Margin'].includes(r.label))return;
+      h+=`<tr><th class="rl">${esc(r.label)}</th>${r.cells.map(c=>`<td>${c.cls==='cna'?'<span class="na">n/a</span>':c.t?esc(c.t):'<span class="na">—</span>'}</td>`).join('')}</tr>`})}
+  h+='</tbody></table>';
+  if(o.life){const ds=cols.flatMap(p=>KD.map(([k])=>d(p[k])).filter(Boolean)),ty=today.getFullYear();
+    const y0=Math.max(ty-8,Math.min(ty-1,...ds.map(t=>t.getFullYear()))),y1=Math.min(ty+8,Math.max(ty+3,...ds.map(t=>t.getFullYear()+1)));
+    const s=new Date(y0,0,1),e=new Date(y1,0,1),X=t=>Math.max(0,Math.min(100,(t-s)/(e-s)*100)),ax=xpAxis(s,e,X);
+    const lo={bars:1,today:1,dlab:1,d_rel:1,d_onb:1,d_nrnd:1,d_ltb:1,d_eol:1};
+    h+=`<section class="sect" style="break-inside:avoid"><h2>Lifecycle chart</h2><table class="tlx" style="--lw:${rl}px;--th:44px"><thead class="hd"><tr><th class="lc"></th><th class="tc"><div class="trk">${ax.grid}${ax.lab}${today>=s&&today<e?`<span class="nowl" style="left:${X(today)}%">Today</span>`:''}</div></th></tr></thead><tbody>${cols.map(p=>`<tr><td class="lc"><div class="pn">${esc(p.part_number)}</div></td><td class="tc">${xpTrack(p,X,lo,s,e,ax.grid)}</td></tr>`).join('')}</tbody></table>
+      <div class="leg">${['development','evaluating','active','nrnd','ltb'].map(k=>`<span><i class="${['development','evaluating'].includes(k)?'pl':''}" style="--c:${LC[k].c}"></i>${esc(LC[k].l)}</span>`).join('')}${XP_DM.map(([,,l,c])=>`<span><i class="dmi" style="--c:${c}"></i>${l}</span>`).join('')}</div></section>`}
+  return h;
+}
+
 /* ---------- v2.15: coverage cells (categories × markets) shared by the Health insights and the Coverage view ---------- */
 const ICO_GRID='<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 3.5v17M14.5 3.5v17"/>';
 const COV_PH=['development','evaluating','onboarding','active','nrnd','ltb'];
@@ -2472,34 +2970,111 @@ function viewCustomers(){
 }
 
 /* More tab */
-function viewMore(){
-  const c=cfg(),ev=S.data.events.slice().sort((a,b)=>b.event_date.localeCompare(a.event_date)).slice(0,12);
-  const staffPart=isContrib()?'':`<div class="sec"><h2>Suppliers</h2>${lk('<button class="btn ghost sm" data-act="new" data-arg="suppliers">+ Add</button>')}</div>
-  ${S.data.suppliers.map(s=>{const n=S.data.products.filter(p=>p.supplier_id===s.id).length;return`<div class="li" data-act="edit" data-arg="suppliers" data-id="${s.id}"><i class="dot" style="background:${esc(s.color)}"></i><div class="grow"><div class="pn">${supFlag(s)}${esc(s.name)}</div><div class="mut">${n} product${n===1?'':'s'}${s.roadmap_cadence?' · '+esc(s.roadmap_cadence):''}</div></div></div>`}).join('')}
-  ${famSettings()}
-  <div class="sec"><h2>Markets</h2>${lk('<button class="btn ghost sm" data-act="new" data-arg="markets">+ Add</button>')}</div>
-  <div class="card">${[['active','Focus markets'],['considering','Considering']].map(([st,l])=>{const L=S.data.markets.filter(m=>(m.status==='considering')===(st==='considering'));return L.length?`<div class="mkgrp"><div class="mut mkgl">${l}</div><div class="chips wrap">${L.map(m=>`<button class="chip ${st==='considering'?'mkcons':''}" data-act="edit" data-arg="markets" data-id="${m.id}"><span class="mkd" style="--c:${mktC(m.name)}"></span>${esc(m.name)}</button>`).join('')}</div></div>`:''}).join('')}</div>
-  <div class="sec"><h2>Supplier notices & events</h2>${lk('<button class="btn ghost sm" data-act="new" data-arg="events">+ Add</button>')}</div>
-  ${ev.length?`<div class="card">${ev.map(e=>`<div class="ev" data-act="edit" data-arg="events" data-id="${e.id}"><div class="dt">${fmtMY(e.event_date)}</div><div class="grow"><b>${esc(e.title)}</b><div class="mut">${esc((EVK.find(k=>k[0]===e.kind)||[])[1]||'')}${e.product_id?' · '+esc(pnOf(e.product_id)):''}</div></div></div>`).join('')}</div>`:'<div class="card empty">No events yet.</div>'}`;
-  const display=`<div class="sec"><h2>Display</h2></div><div class="card"><label class="l">Appearance</label><div style="max-width:360px;margin-bottom:14px">${themePick()}</div>${isContrib()?'':`<label class="l">Menu position on a computer or tablet</label><div style="max-width:360px">${menuPos()}</div>`}
-    <div class="mut" style="font-size:12px;margin-top:8px">${S.mode==='live'?'Saved to your account, so it follows you to other devices.':'Saved on this device.'}${isContrib()?'':' Phones always use the bar at the bottom.'} System follows the light or dark setting of your device.</div></div>`;
-  return`<div class="narrow">${display}${isContrib()?`<div class="card" style="margin-top:12px"><b>Contributor access</b><div class="mut" style="margin-top:4px">You can submit ideas, add +1s, comment and follow ideas. Ask the product team if you need access to the roadmap.</div></div>`:''}${staffPart}
-  ${S.mode==='live'?`<div class="sec" id="account"><h2>Your account</h2></div>
-  <div class="card">${tempPw()?`<div class="banner" style="margin:0 0 12px">You're still using the password you were given. Set your own below.</div>`:''}
+/* ---------- Settings (v2.23): menu on the left, one section at a time; on phones a list, then the section ---------- */
+const ST_ICO={account:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
+  display:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  suppliers:'<path d="M2 20h20M4 20V9l6 4V9l6 4V5h4v15"/>',
+  families:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  markets:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  events:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+  data:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'};
+const ICO_PLUS='<path d="M12 5v14M5 12h14"/>';
+function stGroups(){
+  const st=!isContrib();
+  return[['You',[['account','Your account'],['display','Display']]],
+    ...(isAdmin()?[['Team',[['users','Users & roles']]]]:[]),
+    ...(st?[['Portfolio data',[['suppliers','Suppliers'],['families','Product families'],['markets','Markets'],['events','Notices & events']]],['System',[['data','Data & connection']]]]:[])];
+}
+const stKeys=()=>stGroups().flatMap(g=>g[1].map(x=>x[0]));
+function stCur(){let k=S.st;if(!k){try{k=localStorage.getItem('pf_set')}catch(e){}}
+  const K=stKeys();if(!K.includes(k))k=isAdmin()?'users':'account';S.st=k;return k}
+function stCount(k){const d=S.data;return k==='users'?(S.um?.list?S.um.list.length:''):k==='suppliers'?d.suppliers.length:k==='families'?(d.product_families||[]).length:k==='markets'?d.markets.length:k==='events'?d.events.length:''}
+function stMeta(k){return k==='account'?esc(ROLE_L[S.role]||S.role):k==='display'?esc((THEMES.find(t=>t[0]===S.theme)||[0,'System'])[1]):k==='data'?(S.mode==='live'?'Connected':'Demo'):String(stCount(k))}
+const stHead=(t,p,btn)=>`<div class="sth"><div class="grow"><h2>${t}</h2><p>${p}</p></div>${btn?`<div class="sthb">${btn}</div>`:''}</div>`;
+const stAdd=(t,l)=>lk(`<button class="btn pri ibtn" data-act="new" data-arg="${t}">${ic(ICO_PLUS)} ${l}</button>`);
+const stSearch=(ph)=>`<div class="tbar"><div class="tsearch">${ICO_SEARCH}<input id="stq" type="search" placeholder="${ph}" value="${esc(S.stq||'')}" autocomplete="off"></div></div>`;
+const stQ=s=>{const q=(S.stq||'').trim().toLowerCase();return!q||s.toLowerCase().includes(q)};
+const stEmpty=(t)=>`<tr><td colspan="9" class="stnone">${t}</td></tr>`;
+const dotC=c=>`<i class="dot" style="background:${esc(c||'#999')}"></i>`;
+function stSuppliers(){
+  const L=S.data.suppliers.slice().sort((a,b)=>a.name.localeCompare(b.name)).filter(s=>stQ(`${s.name} ${s.country||''}`));
+  return`<div class="ptw sttw"><table class="ptab stt"><thead><tr><th>Supplier</th><th>Country</th><th class="num">Products</th><th class="num">Families</th><th>Roadmap cadence</th></tr></thead><tbody>
+  ${L.map(s=>{const n=S.data.products.filter(p=>p.supplier_id===s.id).length,f=(S.data.product_families||[]).filter(x=>x.supplier_id===s.id).length;
+    return`<tr data-act="edit" data-arg="suppliers" data-id="${s.id}"><td><div class="stn">${dotC(s.color)}<b>${supFlag(s)}${esc(s.name)}</b></div></td><td class="mut ${s.country?'':'stE'}">${esc(s.country||'—')}</td><td class="num" data-l="${n===1?' product':' products'}">${n}</td><td class="num ${f?'':'stE'}" data-l="${f===1?' family':' families'}">${f||'<span class="mut">—</span>'}</td><td class="mut ${s.roadmap_cadence?'':'stE'}">${esc(s.roadmap_cadence||'—')}</td></tr>`}).join('')||stEmpty(S.stq?'No suppliers match.':'No suppliers yet.')}</tbody></table></div>`;
+}
+function stFamilies(){
+  const L=(S.data.product_families||[]).slice().sort((a,b)=>a.name.localeCompare(b.name)).filter(f=>stQ(`${f.name} ${byId('suppliers',f.supplier_id)?.name||''}`));
+  if(!(S.data.product_families||[]).length)return`<div class="card empty">No families yet. A family shows variants of one product as a single product, for example ioBLOC 6 with Input, Output and Combo. Create the family here, then set "Variant of" on each product.</div>`;
+  return`<div class="ptw sttw"><table class="ptab stt"><thead><tr><th>Family</th><th>Supplier</th><th class="num">Variants</th><th>Default variant</th></tr></thead><tbody>
+  ${L.map(f=>{const V=famVars(f),s=byId('suppliers',f.supplier_id);return`<tr data-act="edit" data-arg="product_families" data-id="${f.id}"><td><div class="stn">${dotC(s?.color)}<b>${esc(f.name)}</b></div></td><td>${s?supFlag(s)+esc(s.name):'<span class="mut">—</span>'}</td><td class="num" data-l="${V.length===1?' variant':' variants'}">${V.length}</td><td>${V[0]?esc(V[0].part_number):'<span class="mut">—</span>'}</td></tr>`}).join('')||stEmpty('No families match.')}</tbody></table></div>`;
+}
+function stMarkets(){
+  const L=S.data.markets.slice().sort((a,b)=>(a.status==='considering')-(b.status==='considering')||a.name.localeCompare(b.name));
+  return`<div class="ptw sttw"><table class="ptab stt"><thead><tr><th>Market</th><th>Status</th><th class="num">Products</th><th class="num">Ideas</th></tr></thead><tbody>
+  ${L.map(m=>{const np=S.data.products.filter(p=>(p.markets||[]).includes(m.name)).length,ni=(S.data.ideas||[]).filter(i=>i.market===m.name).length,c=m.status==='considering';
+    return`<tr data-act="edit" data-arg="markets" data-id="${m.id}"><td><div class="stn"><span class="mkd" style="--c:${mktC(m.name)}"></span><b>${esc(m.name)}</b></div></td><td><span class="stb ${c?'':'acc'}">${c?'Considering':'Focus market'}</span></td><td class="num" data-l="${np===1?' product':' products'}">${np}</td><td class="num" data-l="${ni===1?' idea':' ideas'}">${ni}</td></tr>`}).join('')||stEmpty('No markets yet.')}</tbody></table></div>`;
+}
+function stEvents(){
+  const td=new Date().toISOString().slice(0,10),A0=S.data.events,up=A0.filter(e=>e.event_date>=td),past=A0.filter(e=>e.event_date<td),f=S.stev||'upcoming';
+  const L=(f==='upcoming'?up.sort((a,b)=>a.event_date.localeCompare(b.event_date)):f==='past'?past.sort((a,b)=>b.event_date.localeCompare(a.event_date)):A0.slice().sort((a,b)=>b.event_date.localeCompare(a.event_date)))
+    .filter(e=>stQ(`${e.title} ${e.product_id?pnOf(e.product_id):''} ${(EVK.find(k=>k[0]===e.kind)||[])[1]||''}`));
+  const tab=(k,l,n)=>`<button class="itab ${f===k?'on':''}" data-act="stev" data-arg="${k}" aria-pressed="${f===k}"><span>${l} · ${n}</span></button>`;
+  return`<div class="itabs sttabs">${tab('upcoming','Upcoming',up.length)}${tab('past','Past',past.length)}${tab('all','All',A0.length)}</div>${stSearch('Search notices, events or part numbers…')}
+  <div id="stbody"><div class="ptw sttw"><table class="ptab stt"><thead><tr><th>Date</th><th>Title</th><th>Type</th><th>Product</th></tr></thead><tbody>
+  ${L.map(e=>`<tr data-act="edit" data-arg="events" data-id="${e.id}"><td class="nw">${fmt(e.event_date)}<div class="mut stsm">${esc(relTxt(e.event_date))}</div></td><td><b>${esc(e.title)}</b></td><td><span class="stb">${esc((EVK.find(k=>k[0]===e.kind)||[])[1]||e.kind||'')}</span></td><td class="${e.product_id?'':'stE'}">${e.product_id?esc(pnOf(e.product_id)):'<span class="mut">—</span>'}</td></tr>`).join('')||stEmpty(S.stq?'Nothing matches.':f==='upcoming'?'No upcoming notices or events.':'No notices or events yet.')}</tbody></table></div></div>`;
+}
+function stDisplay(){
+  const tile=(act,k,on,l,prev)=>`<button class="sttile ${on?'on':''}" data-act="${act}" data-arg="${k}" aria-pressed="${on}"><span class="stpv">${prev}</span><span>${l}</span></button>`;
+  const th=[['light','Light','<i style="background:#fff"></i><i style="background:#F3F4F6"></i>'],['dark','Dark','<i style="background:#171B26"></i><i style="background:#0E1118"></i>'],['system','System','<i style="background:#fff"></i><i style="background:#171B26"></i>']];
+  return stHead('Display',S.mode==='live'?'How Portfolium looks for you. Saved to your account, so it follows you to other devices.':'How Portfolium looks for you. Saved on this device.')+
+  `<div class="stg2"><div class="card stc"><h3>Appearance</h3><p class="mut">System follows the light or dark setting of your device.</p><div class="sttiles">${th.map(([k,l,p])=>tile('theme',k,S.theme===k,l,p)).join('')}</div></div>
+  ${isContrib()?'':`<div class="card stc"><h3>Menu position</h3><p class="mut">On a computer or tablet. Phones always use the bar at the bottom.</p><div class="sttiles two">
+    ${tile('navpos','top',S.nav!=='left','Menu on top','<i class="pvtop"></i>')}${tile('navpos','left',S.nav==='left','Menu on the left','<i class="pvleft"></i>')}</div></div>`}</div>`;
+}
+function stAccount(){
+  const live=S.mode==='live',em=live?S.user?.email||'':'Demo mode';
+  const info=`<div class="card stc"><div class="stacc"><span class="avatar stav">${esc(initials())}</span><div class="grow"><b>${esc(em)}</b><div class="mut">${live?'Signed in':'Sample data on this device'}</div></div></div>
+    <div class="stkv"><span>Role</span><div><span class="stb acc">${esc(ROLE_L[S.role]||S.role)}</span></div><span>What you can do</span><div class="mut">${esc((ROLES.find(r=>r[0]===S.role)||[])[2]||'')}</div><span>App version</span><div>v${APP_VERSION} · ${fmt(APP_BUILD)}</div>
+    ${live?`<span>Live updates</span><div class="${LIVE.on?'':'mut'}">${LIVE.on?'On':'Off (reload to see others\' changes)'}</div>`:''}</div>
+    ${live?'<div class="btns"><button class="btn sm" data-act="signout">Sign out</button></div>':''}</div>`;
+  const pw=live?`<div class="card stc"><h3>Change password</h3>${tempPw()?`<div class="banner" style="margin:0 0 12px">You're still using the password you were given. Set your own below.</div>`:'<p class="mut">At least 8 characters. No email needed. Takes effect immediately.</p>'}
     <form id="pw" autocomplete="on"><input type="email" name="username" value="${esc(S.user?.email)}" autocomplete="username" hidden>
       <div class="field"><label class="l">New password</label><input name="p1" type="password" minlength="8" autocomplete="new-password" required></div>
       <div class="field"><label class="l">Confirm new password</label><input name="p2" type="password" minlength="8" autocomplete="new-password" required></div>
-      <div class="mut" style="font-size:12px;margin:-4px 0 6px">At least 8 characters. No email needed. Takes effect immediately.</div>
       <div id="pwerr" style="color:var(--bad);font-size:13px"></div>
-      <button class="btn pri block">Change password</button></form></div>`:''}
-  <div class="sec"><h2>Data & connection</h2></div>
-  <div class="card">${S.mode==='live'?`<div class="mut">Connected to</div><b class="ell" style="display:block">${esc(c.url.replace(/^https?:\/\//,''))}</b><div class="mut" style="margin-top:8px">Signed in as <b>${esc(S.user?.email)}</b> · ${esc(S.role)}</div>
-    <div class="btns"><button class="btn sm" data-act="export">Export JSON</button><button class="btn sm" data-act="signout">Sign out</button>${c.hard?'':'<button class="btn sm danger" data-act="disconnect">Disconnect device</button>'}</div>`
-   :`<p class="mut" style="margin-top:0">Demo mode — data lives only on this device. Enter your Supabase project details to share with your team.</p>
-    <form id="conn"><div class="field"><label class="l">Project URL</label><input name="url" placeholder="https://xxxx.supabase.co" required></div><div class="field"><label class="l">Anon public key</label><input name="key" required></div><button class="btn pri block">Connect</button></form>
-    <div class="btns"><button class="btn sm" data-act="export">Export JSON</button><button class="btn sm danger" data-act="resetdemo">Reset sample data</button></div>`}</div></div>`;
+      <button class="btn pri">Change password</button></form></div>`
+    :`<div class="card stc"><h3>Password</h3><p class="mut">Demo mode has no sign-in. Connect Supabase in Data & connection to use accounts and passwords.</p></div>`;
+  return stHead('Your account',live?'Your sign-in details and password.':'You are using Portfolium in demo mode.')+`<div class="stg2">${info}${pw}</div>`+
+    (isContrib()?`<div class="card stc" style="margin-top:14px"><h3>Contributor access</h3><p class="mut" style="margin:0">You can submit ideas, add +1s, comment and follow ideas. Ask the product team if you need access to the roadmap.</p></div>`:'');
 }
-
+function stData(){
+  const c=cfg();
+  if(S.mode==='live')return stHead('Data & connection','The Supabase project this app uses, and a full copy of your data.')+
+    `<div class="stg2"><div class="card stc"><h3>Connection</h3><div class="stkv"><span>Status</span><div><span class="stb ok">● Connected</span></div><span>Project</span><div class="ell">${esc(c.url.replace(/^https?:\/\//,''))}</div><span>Signed in as</span><div class="ell">${esc(S.user?.email)}</div></div></div>
+    <div class="card stc"><h3>Export</h3><p class="mut">Download everything you can see as one JSON file, for a backup or a hand-over.</p><button class="btn" data-act="export">${ic(I.dl)} Export JSON</button></div></div>
+    ${c.hard?'':`<div class="card stc stdz"><div class="grow"><h3>Disconnect this device</h3><p class="mut">Removes the project details from this browser. The data in Supabase is not changed.</p></div><button class="btn danger" data-act="disconnect">Disconnect device</button></div>`}`;
+  return stHead('Data & connection','Demo mode: data lives only on this device. Connect Supabase to share with your team.')+
+    `<div class="stg2"><div class="card stc"><h3>Connect Supabase</h3><form id="conn"><div class="field"><label class="l">Project URL</label><input name="url" placeholder="https://xxxx.supabase.co" required></div><div class="field"><label class="l">Anon public key</label><input name="key" required></div><button class="btn pri">Connect</button></form></div>
+    <div class="card stc"><h3>Export</h3><p class="mut">Download the sample data as one JSON file.</p><button class="btn" data-act="export">${ic(I.dl)} Export JSON</button></div></div>
+    <div class="card stc stdz"><div class="grow"><h3>Reset sample data</h3><p class="mut">Puts the demo data on this device back to the start.</p></div><button class="btn danger" data-act="resetdemo">Reset sample data</button></div>`;
+}
+function stSection(k){
+  if(k==='users')return`<div id="umsec">${usersSection()}</div>`;
+  if(k==='suppliers')return stHead('Suppliers','The manufacturers behind your products. Used for filters, flags and colors.',stAdd('suppliers','Add supplier'))+stSearch('Search suppliers or countries…')+`<div id="stbody">${stSuppliers()}</div>`;
+  if(k==='families')return stHead('Product families','Variants of one product shown as a single product on Portfolio and Products.',stAdd('product_families','Add family'))+((S.data.product_families||[]).length>6?stSearch('Search families or suppliers…'):'')+`<div id="stbody">${stFamilies()}</div>`;
+  if(k==='markets')return stHead('Markets','Markets you sell into. Focus markets show first in filters and on the timeline.',stAdd('markets','Add market'))+`<div id="stbody">${stMarkets()}</div>`;
+  if(k==='events')return stHead('Notices & events','Supplier announcements, change notices, releases and milestones.',stAdd('events','Add event'))+stEvents();
+  if(k==='display')return stDisplay();
+  if(k==='data')return stData();
+  return stAccount();
+}
+function viewMore(){
+  const k=stCur(),G=stGroups(),ph=!wide();
+  if(ph&&!S.stOpen)return`<div class="stlist">${G.map(([g,L])=>`<div class="stlg">${g}</div><div class="stlc">${L.map(([x,l])=>`<button class="stli" data-act="stgo" data-arg="${x}"><span class="stlic">${ic(ST_ICO[x])}</span><span class="grow">${l}</span><span class="mut stlm">${stMeta(x)}</span><span class="stchev">›</span></button>`).join('')}</div>`).join('')}</div>`;
+  const nav=`<nav class="stnav" aria-label="Settings sections">${G.map(([g,L])=>`<div class="stng">${g}</div>${L.map(([x,l])=>{const n=stCount(x);return`<button class="stni ${x===k?'on':''}" data-act="stgo" data-arg="${x}" ${x===k?'aria-current="page"':''}>${ic(ST_ICO[x])}<span class="grow">${l}</span>${n!==''?`<span class="stnn">${n}</span>`:''}</button>`}).join('')}`).join('')}</nav>`;
+  return`<div class="stlay">${ph?'':nav}<section class="stsec">${ph?'<button class="stbk" data-act="stback">‹ Settings</button>':''}${stSection(k)}</section></div>`;
+}
 /* ---------- sheets ---------- */
 /* dialog sizes: detail views wide, forms narrow; forms ignore clicks on the dimmed background */
 const DLG_LG=['product','transition','customer'],DLG_MD=['cmpsaved','idea','cmppick'],DLG_FORM=['form','ideaform','ideavote','ideastatus','cmpsave','cmppick'];
@@ -2528,13 +3103,14 @@ function renderSheet(){
   const el=$('#sheet');
   // remember where the dialog was scrolled, so returning to it (or redrawing it after a save) keeps the place
   const ob=el.querySelector('.sheet-b');if(ob&&S._shTop)S._shTop._st=ob.scrollTop;
+  if(S.ppk&&!document.body.contains(S.ppk.box)){S.ppk=null;renderPpk()}
   if(!S.stack.length){el.innerHTML='';document.body.classList.remove('noscroll');S.sheetOpen=false;S._shTop=null;const ud=$('#updr');if(ud)ud.style.display='';return}
   const top=S.stack[S.stack.length-1],r=SHEETS[top.type](top);
   if(!r){S.stack.pop();return renderSheet()}
   const anim=S.sheetOpen?'':'anim';S.sheetOpen=true;
   const sz=DLG_LG.includes(top.type)?'lg':DLG_MD.includes(top.type)?'md':DLG_SM.includes(top.type)?'sm':'',form=DLG_FORM.includes(top.type);
   const {body,right,foot}=sheetParts(r);
-  el.innerHTML=`<div class="sheet-bg ${anim}" ${form?'':'data-act="closeall"'}></div><div class="sheet ${sz} ${anim} ${foot?'hasf':''}" role="dialog" aria-modal="true" aria-label="${esc(r.title)}"><div class="sheet-h">${S.stack.length>1?'<button class="btn ghost bk" data-act="back">‹ Back</button>':''}<h3>${esc(r.title)}</h3><div class="shr">${right}<button class="xbtn" data-act="closeall" aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div><div class="sheet-b">${body}</div>${foot}</div>`;
+  el.innerHTML=`<div class="sheet-bg ${anim}" ${form?'':'data-act="closeall"'}></div><div class="sheet ${sz} ${anim} ${foot?'hasf':''}" role="dialog" aria-modal="true" aria-label="${esc(r.title)}"><div class="sheet-h">${S.stack.length>1&&!foot?'<button class="btn ghost bk" data-act="back">‹ Back</button>':''}<h3>${esc(r.title)}</h3><div class="shr">${right}<button class="xbtn" data-act="closeall" aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div><div class="sheet-b">${body}</div>${foot}</div>`;
   document.body.classList.add('noscroll');
   const nb=el.querySelector('.sheet-b');if(nb&&top._st)nb.scrollTop=top._st;S._shTop=top;
   const ud=$('#updr');if(ud)ud.style.display='none';
@@ -2561,6 +3137,7 @@ const SHEETS={
    <div class="sec"><h2>Lifecycle dates</h2></div><div class="card kv">
     ${dateRows.map(([k,l])=>kvItem(l,p[k]?fmt(p[k]):'',p[k]?relTxt(p[k]):'')).join('')}</div>
    ${gantt(p)}
+   ${prodIdeas(p)}
    </div><div class="pb">
    ${isNA(p,'hardware')?'':'<div class="sec"><h2>Hardware</h2></div>'}${isNA(p,'hardware')?'':(()=>{const hw=p.hardware||{},ks=hwKeys(p.category,hw).filter(k=>hw[k]);
       const extra=[p.ip_rating&&['IP rating',p.ip_rating],p.connector&&['Connectors',p.connector]].filter(Boolean);
@@ -2657,7 +3234,7 @@ const SHEETS={
 /* ---------- actions ---------- */
 async function reload(){try{await loadAll();renderMain();renderSheet()}catch(e){toast(errMsg(e))}}
 const A={
- tab:(id,arg)=>{S.tab=arg;S.stack=[];S.hpop=false;S.updr=false;S.hdet=null;if(S.fd){S.fd=null;renderFd()}S.tlScroll=null;S.fpop=null;S.ipop=false;S.cxpop=null;S.cxq='';S.tvpop=null;S.tvmenu=null;S.imenu=null;S.rmmenu=null;renderAll();window.scrollTo(0,0)},
+ tab:(id,arg)=>{if(arg==='more'&&S.tab!=='more')S.stOpen=false;S.tab=arg;S.stack=[];S.hpop=false;S.updr=false;S.hdet=null;if(S.xp){S.xp=null;renderXp()}if(S.fd){S.fd=null;renderFd()}S.tlScroll=null;S.fpop=null;S.ipop=false;S.cxpop=null;S.cxq='';S.tvpop=null;S.tvmenu=null;S.imenu=null;S.rmmenu=null;renderAll();window.scrollTo(0,0)},
  product:id=>push({type:'product',id}),transition:id=>push({type:'transition',id}),customer:id=>push({type:'customer',id}),
  edit:(id,arg)=>push({type:'form',table:arg,id}),
  new:(id,arg,el)=>push({type:'form',table:arg,defaults:el.dataset.def?JSON.parse(el.dataset.def):{}}),
@@ -2676,7 +3253,10 @@ const A={
  pview:(id,k)=>{S.pView=k;refreshResults()},
  statgo:(id,arg)=>{if(arg==='mig'){S.tab='transitions';S.stack=[];renderAll();window.scrollTo(0,0);return}
    S.F.ph=arg==='total'||kpiOn(arg)?[]:[...KPI_PH[arg]];refreshResults()},
- rmview:(id,k)=>{S.rmView=k;S.tlScroll=null;S.hdet=null;renderHdet();refreshResults()},
+ rmview:(id,k)=>{S.rmView=k;S.tlScroll=null;S.hdet=null;renderHdet();refreshResults();const b=$('#xpbtn');if(b)b.outerHTML=xpBtn()},
+ xpopen:()=>xpOpen(),xpclose:()=>{S.xp=null;renderXp()},xpprint:()=>xpPrint(),
+ xpall:(id,v)=>{const L=xpItems();if(v==='1')S.xp.ex.clear();else L.forEach(p=>S.xp.ex.add(p.id));renderXp()},
+ xpor:(id,v)=>{S.xp.orient=v;S.xp._or=1;xpSave();renderXp()},
  hdet:(id,k)=>{S.hdet={k,id};renderHdet()},hdclose:()=>{S.hdet=null;renderHdet();refreshCovSel()},
  hdgo:(v,k)=>{S.hdet=null;renderHdet();A.hflt(v,k)},
  hcell:(id,arg)=>{S.hdet=null;renderHdet();const i=arg.indexOf('|'),c=arg.slice(0,i),m=arg.slice(i+1);hgo(()=>{S.F.cat=[c];S.F.mkt=[m]})},
@@ -2699,7 +3279,7 @@ const A={
  export(){const b=new Blob([JSON.stringify(S.data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`roadmap-export-${iso(today)}.json`;document.body.appendChild(a);a.click();a.remove()},
  resetdemo(){if(confirm('Reset the sample data on this device?')){localStorage.removeItem(Demo.key);location.reload()}},
  async signout(){await S.sb.auth.signOut();location.reload()},
- gopw(){S.tab='more';S.stack=[];renderAll();setTimeout(()=>{$('#account')?.scrollIntoView({behavior:'smooth'});$('#pw [name=p1]')?.focus()},50)},
+ gopw(){S.tab='more';S.st='account';S.stOpen=true;S.stack=[];renderAll();setTimeout(()=>{$('#pw [name=p1]')?.focus()},50)},
  disconnect(){if(confirm('Disconnect this device from Supabase?')){localStorage.removeItem('rm_cfg');S.sb?.auth.signOut();location.reload()}}
 };
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;e.stopPropagation();A[t.dataset.act]?.(t.dataset.id,t.dataset.arg,t,e)});
@@ -3654,11 +4234,22 @@ function refreshIdeas(){
   renderIpop();const ip=$('#ipills');if(ip)ip.innerHTML=ideaPills();r.innerHTML=ideasBody();
 }
 /* row ⋯ menu */
+/* v2.21: what the idea became: a card near the top of the idea dialog. Editors get the two next steps once the idea is Approved or On roadmap. */
+function ideaNext(i,prods,devs,pm){
+  const g=sgOf(i.status).k,ready=['approved','roadmap'].includes(g),out=[];
+  prods.forEach(l=>{const p=prodById(l.target_id)||byId('products',l.target_id);if(p)out.push(`<div class="inx" data-act="product" data-id="${p.id}">${catIc(p,'md')}<span class="grow"><b>${esc(p.part_number)}</b><small class="mut">${esc(p.name||'')} · Product</small></span>${badge(phase(p))}</div>`)});
+  devs.forEach(({d})=>{const p=byId('products',d.product_id),k=DEVK.find(z=>z.k===d.kind)||DEVK[0];out.push(`<div class="inx" data-act="product" data-id="${d.product_id}"><span class="inxi" style="--c:${k.c}">${ic('<path d="M4 7h10M4 12h16M4 17h7"/>')}</span><span class="grow"><b>${esc(d.title)}</b><small class="mut">${esc(k.l)} on ${esc(p?.part_number||'')} · ${fmtMY(d.start_date)} – ${fmtMY(d.end_date)}</small></span><span class="tag">${esc((DEVS.find(s=>s.k===d.status)||{}).l||d.status)}</span></div>`)});
+  if(!out.length&&!(pm&&ready))return'';
+  const btns=pm&&ready?`<div class="inxb"><button class="btn ${prods.length||devs.length?'tb':'pri'} sm" data-act="iprod" data-id="${i.id}">${ic('<path d="M12 5v14M5 12h14"/>')} Create product</button><button class="btn tb sm" data-act="idev" data-id="${i.id}">${ic('<path d="M4 7h10M4 12h16M4 17h7"/>')} Add to development roadmap</button></div>`:'';
+  const head=out.length?`<b>Linked products and roadmap work</b>`:`<b>This idea is approved. What should it become?</b><span class="mut">A new product, or a feature on the development roadmap of a product you already sell.</span>`;
+  return`<div class="card inxc">${head}${out.join('')}${btns}</div>`;
+}
 function renderImenu(){
   const el=$('#imenu');if(!el)return;const id=S.imenu;if(!id){el.innerHTML='';return}
   const i=ideaById(id);if(!i){S.imenu=null;el.innerHTML='';return}
   const mi=(act,l,extra='')=>`<button class="mi" data-act="${act}" data-id="${i.id}" ${extra}>${l}</button>`,pm=canEdit(),g=sgOf(i.status);
   el.innerHTML=`<div class="umenu-bg" data-act="imclose"></div><div class="umenu cxmenu imenu">${mi('im_open','Open idea')}${canEditIdea(i)?mi('im_edit','Edit idea'):''}${mi('im_opp','Add customer opportunity')}
+    ${pm&&['approved','roadmap'].includes(g.k)?`<div class="msep"></div>${mi('iprod','Create product from idea')}${mi('idev','Add to development roadmap')}`:''}
     ${pm?`<div class="ml">Move to</div>${ISG.filter(x=>x!==g).map(x=>mi('im_move',`<span class="itic" style="--c:${x.c}">${ic(x.i)}</span>${x.l}`,`data-arg="${x.k}"`)).join('')}<div class="msep"></div>${mi('im_del','<span style="color:var(--bad)">Delete idea</span>')}`:''}</div>`;
   const m=el.querySelector('.cxmenu'),b=document.querySelector(`.cxm[data-act=imenu][data-id="${CSS.escape(id)}"]`);
   if(b){const r=b.getBoundingClientRect();const top=r.bottom+4+m.offsetHeight>innerHeight-8?r.top-4-m.offsetHeight:r.bottom+4;m.style.top=Math.max(8,top)+'px';m.style.right='auto';m.style.left=Math.max(12,Math.min(r.right-m.offsetWidth,innerWidth-m.offsetWidth-12))+'px'}
@@ -3691,10 +4282,217 @@ function rerenderIdeas(){if(S.tab==='ideas')renderMain();renderSheet()}
 
 /* ---- pickers used in forms ---- */
 function prodPicker(sel){
-  const opts=prodList().slice().sort((a,b)=>a.part_number.localeCompare(b.part_number));
   return`<div class="picker" data-picker="prod"><div class="chips wrap pchips">${sel.map(id=>{const p=prodById(id);return p?`<span class="chip on">${esc(p.part_number)}<input type="hidden" name="prod" value="${id}"><button type="button" class="x" data-act="pickrm">✕</button></span>`:''}).join('')}</div>
-    <select data-pick="prod"><option value="">+ Add a product…</option>${opts.map(p=>`<option value="${p.id}">${esc(p.part_number)} — ${esc(p.name||'')}</option>`).join('')}</select></div>`;
+    <button type="button" class="btn sm ppadd" data-act="pppick">+ Add products</button></div>`;
 }
+
+/* ---------- product picker for ideas (v2.22): search, filters, select several ---------- */
+const ppChip=p=>`<span class="chip on">${esc(p.part_number)}<input type="hidden" name="prod" value="${p.id}"><button type="button" class="x" data-act="pickrm" aria-label="Remove ${esc(p.part_number)}">✕</button></span>`;
+const ppSup=p=>p.supplier_id?(S.data.suppliers||[]).find(s=>s.id===p.supplier_id):null;
+function ppGroups(){
+  const P=prodList(),G=[['cat','All categories',CATEGORIES.filter(c=>P.some(p=>p.category===c[0]))]];
+  if(P.some(p=>p.supplier_id)&&(S.data.suppliers||[]).length)G.push(['sup','All suppliers',S.data.suppliers.filter(s=>P.some(p=>p.supplier_id===s.id)).sort((a,b)=>a.name.localeCompare(b.name)).map(s=>[s.id,s.name])]);
+  if(!isContrib()){G.push(['ph','All lifecycles',PHG.filter(([k])=>P.some(p=>PHG_OF[phase(p)]===k))]);
+    const M=[...new Set(P.flatMap(p=>p.markets||[]))].sort();if(M.length)G.push(['mkt','All markets',M.map(m=>[m,m])])}
+  return G;
+}
+function ppRows(){
+  const k=S.ppk,q=k.q.trim().toLowerCase(),f=k.f;
+  return prodList().filter(p=>{
+    if(k.only&&!k.sel.has(p.id))return false;
+    if(f.cat&&p.category!==f.cat)return false;
+    if(f.sup&&p.supplier_id!==f.sup)return false;
+    if(f.ph&&PHG_OF[phase(p)]!==f.ph)return false;
+    if(f.mkt&&!(p.markets||[]).includes(f.mkt))return false;
+    if(q&&!`${p.part_number} ${p.name||''} ${ppSup(p)?.name||''}`.toLowerCase().includes(q))return false;
+    return true}).sort((a,b)=>CATEGORIES.findIndex(c=>c[0]===a.category)-CATEGORIES.findIndex(c=>c[0]===b.category)||a.part_number.localeCompare(b.part_number));
+}
+const PP_MAX=300;
+function ppList(){
+  const R=ppRows(),k=S.ppk;
+  if(!R.length)return`<div class="ppempty mut">No products match.${k.q||Object.values(k.f).some(Boolean)||k.only?' <button class="lnk" data-act="ppclr">Clear search and filters</button>':''}</div>`;
+  let h='',cur=null;
+  R.slice(0,PP_MAX).forEach(p=>{
+    if(p.category!==cur){cur=p.category;const n=R.filter(x=>x.category===cur).length;h+=`<div class="ppg">${esc((CATEGORIES.find(c=>c[0]===cur)||[0,'Other'])[1])}<span class="mut">${n}</span></div>`}
+    const on=k.sel.has(p.id),s=ppSup(p),ph=isContrib()?null:PHG.find(x=>x[0]===PHG_OF[phase(p)]);
+    h+=`<button type="button" class="ppr ${on?'on':''}" data-act="pptog" data-id="${p.id}" role="checkbox" aria-checked="${on}"><span class="fdcb">${on?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</span>
+      <span class="grow ppx"><b>${esc(p.part_number)}</b><span class="mut ell">${esc(p.name||'')}</span></span>
+      <span class="ppm mut">${[s?esc(s.name):'',ph?esc(ph[1]):''].filter(Boolean).join(' · ')}</span></button>`});
+  if(R.length>PP_MAX)h+=`<div class="ppempty mut">Showing ${PP_MAX} of ${R.length}. Search or filter to find the rest.</div>`;
+  return h;
+}
+function ppFoot(){const n=S.ppk.sel.size,R=ppRows(),allOn=R.length&&R.slice(0,PP_MAX).every(p=>S.ppk.sel.has(p.id));
+  return`<span class="ppn"><b>${n}</b> selected</span>${n?'<button type="button" class="lnk" data-act="ppnone">Clear selection</button>':''}<span class="grow"></span>
+    <button type="button" class="btn tb" data-act="ppclose">Cancel</button><button type="button" class="btn pri" data-act="ppdone">Done</button>`}
+function ppTools(){const R=ppRows(),vis=R.slice(0,PP_MAX),allOn=vis.length&&vis.every(p=>S.ppk.sel.has(p.id));
+  return`<span class="mut">${R.length} product${R.length===1?'':'s'}</span>${vis.length?`<button type="button" class="lnk" data-act="ppall">${allOn?'Unselect':'Select'} all shown</button>`:''}
+    <span class="grow"></span><button type="button" class="chip ppsel ${S.ppk.only?'on':''}" data-act="pponly">Selected only</button>`}
+function ppUpd(){const k=S.ppk;if(!k)return;$('#ppl').innerHTML=ppList();$('#ppt').innerHTML=ppTools();$('#ppf').innerHTML=ppFoot()}
+function renderPpk(){
+  let el=$('#ppk');if(!S.ppk){if(el)el.remove();if(!$('#ppk'))document.body.classList.remove('pplock');return}
+  if(!el){el=document.createElement('div');el.id='ppk';document.body.appendChild(el)}
+  const k=S.ppk;document.body.classList.add('pplock');
+  el.innerHTML=`<div class="ppbg" data-act="ppclose"></div><div class="ppp" role="dialog" aria-modal="true" aria-label="Add related products">
+    <div class="pph"><h3>Add related products</h3><span class="grow"></span><button class="xbtn" data-act="ppclose" aria-label="Close">✕</button></div>
+    <div class="pptop"><input id="ppq" type="search" placeholder="Search part number, name or supplier" value="${esc(k.q)}" autocomplete="off">
+      <div class="ppfl">${ppGroups().map(([g,all,o])=>`<select data-ppf="${g}" class="${k.f[g]?'on':''}" aria-label="${all}"><option value="">${all}</option>${o.map(([v,l])=>`<option value="${esc(v)}" ${k.f[g]===v?'selected':''}>${esc(l)}</option>`).join('')}</select>`).join('')}</div>
+      <div class="ppt" id="ppt">${ppTools()}</div></div>
+    <div class="ppl" id="ppl">${ppList()}</div>
+    <div class="ppf" id="ppf">${ppFoot()}</div></div>`;
+}
+Object.assign(A,{
+  pppick:(id,arg,el)=>{const box=el.closest('.picker');S.ppk={box,sel:new Set([...box.querySelectorAll('input[name=prod]')].map(i=>i.value)),q:'',f:{},only:false};renderPpk();if(wide())$('#ppq')?.focus()},
+  pptog:id=>{const s=S.ppk.sel;s.has(id)?s.delete(id):s.add(id);const b=document.querySelector(`#ppl .ppr[data-id="${CSS.escape(id)}"]`);
+    if(b&&!S.ppk.only){const on=s.has(id);b.classList.toggle('on',on);b.setAttribute('aria-checked',on);b.querySelector('.fdcb').innerHTML=on?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'';$('#ppt').innerHTML=ppTools();$('#ppf').innerHTML=ppFoot()}else ppUpd()},
+  ppall:()=>{const vis=ppRows().slice(0,PP_MAX),s=S.ppk.sel,allOn=vis.every(p=>s.has(p.id));vis.forEach(p=>allOn?s.delete(p.id):s.add(p.id));ppUpd()},
+  ppnone:()=>{S.ppk.sel.clear();S.ppk.only=false;ppUpd()},
+  pponly:()=>{S.ppk.only=!S.ppk.only;ppUpd()},
+  ppclr:()=>{Object.assign(S.ppk,{q:'',f:{},only:false});renderPpk()},
+  ppclose:()=>{S.ppk=null;renderPpk()},
+  ppdone:()=>{const k=S.ppk,box=k.box.querySelector('.pchips'),old=[...box.querySelectorAll('input[name=prod]')].map(i=>i.value);
+    const ids=[...old.filter(x=>k.sel.has(x)),...[...k.sel].filter(x=>!old.includes(x))];
+    box.innerHTML=ids.map(id=>{const p=prodById(id);return p?ppChip(p):''}).join('');S.ppk=null;renderPpk()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='ppq'&&S.ppk){S.ppk.q=e.target.value;clearTimeout(ppUpd.t);ppUpd.t=setTimeout(ppUpd,100)}});
+document.addEventListener('change',e=>{const g=e.target.dataset?.ppf;if(!g||!S.ppk)return;S.ppk.f[g]=e.target.value||'';e.target.classList.toggle('on',!!e.target.value);ppUpd()});
+
+/* ---------- Users & roles (v2.22, admins only, needs 20_user_admin.sql) ---------- */
+const ROLES=[['admin','Admin','Everything an editor can do, plus manage users and roles.'],
+  ['editor','Editor','Adds and changes products, roadmap, customers and settings. Reviews ideas.'],
+  ['viewer','Viewer','Sees everything, including prices. Compares, exports reports and submits ideas. Use for sales.'],
+  ['contributor','Contributor','Sees only Ideas: submits ideas, adds +1s and comments.']];
+const ROLE_L=Object.fromEntries(ROLES.map(r=>[r[0],r[1]]));
+const isAdmin=()=>S.role==='admin';
+const myEmail=()=>(S.mode==='live'?S.user?.email||'':'you@stw-technic.com').toLowerCase();
+const UM_DEMO='pf_demo_members';
+function umDemo(){try{const x=JSON.parse(localStorage.getItem(UM_DEMO));if(Array.isArray(x))return x}catch(e){}
+  const now=new Date().toISOString();
+  return[{email:'you@stw-technic.com',name:'You (demo)',role:'admin',has_login:true,last_sign_in_at:now,temp_password:false},
+    {email:'anna.berg@stw-technic.com',name:'Anna Berg',role:'editor',has_login:true,last_sign_in_at:'2026-11-27T09:12:00Z',temp_password:false},
+    {email:'sales.na@stw-technic.com',name:'Sales North America',role:'viewer',has_login:true,last_sign_in_at:null,temp_password:true},
+    {email:'field.eng@stw-technic.com',name:'',role:'contributor',has_login:false,last_sign_in_at:null,temp_password:false}]}
+function umDemoSave(L){try{localStorage.setItem(UM_DEMO,JSON.stringify(L))}catch(e){}}
+const umSort=L=>L.slice().sort((a,b)=>ROLES.findIndex(r=>r[0]===a.role)-ROLES.findIndex(r=>r[0]===b.role)||a.email.localeCompare(b.email));
+async function umLoad(){
+  S.um={...(S.um||{}),loading:true};
+  try{
+    if(S.mode==='live'){const{data,error}=await S.sb.rpc('admin_members');if(error)throw error;S.um={list:data||[]}}
+    else S.um={list:umSort(umDemo())};
+  }catch(e){S.um={list:[],err:errMsg(e)}}
+  const el=$('#umsec');if(el)el.innerHTML=usersSection();
+  const nb=document.querySelector('.stni[data-arg=users]');if(nb&&S.um?.list){let c=nb.querySelector('.stnn');if(!c){c=document.createElement('span');c.className='stnn';nb.appendChild(c)}c.textContent=S.um.list.length}
+}
+async function umCall(fn,args){
+  if(S.mode==='live'){const{error}=await S.sb.rpc(fn,args);if(error)throw error;return}
+  let L=umDemo();const em=(args.p_email||'').trim().toLowerCase(),me=myEmail(),admins=L.filter(x=>x.role==='admin').length,cur=L.find(x=>x.email===em);
+  if(fn==='admin_save_member'){
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))throw new Error('Enter a valid email address');
+    if(cur?.role==='admin'&&args.p_role!=='admin'){if(em===me)throw new Error('You cannot remove your own admin role. Ask another admin.');if(admins<=1)throw new Error('There must be at least one admin.')}
+    if(cur){cur.role=args.p_role;if(args.p_name!=null)cur.name=args.p_name}else L.push({email:em,name:args.p_name||'',role:args.p_role,has_login:false,last_sign_in_at:null,temp_password:false})}
+  else if(fn==='admin_remove_member'){
+    if(em===me)throw new Error('You cannot remove yourself. Ask another admin.');
+    if(cur?.role==='admin'&&admins<=1)throw new Error('There must be at least one admin.');
+    L=L.filter(x=>x.email!==em)}
+  else if(fn==='admin_set_password'){
+    if(!cur?.has_login)throw new Error('No login for this email yet. Create it in Supabase: Authentication → Users → Add user.');
+    cur.temp_password=true}
+  umDemoSave(L);
+}
+function umStatus(u){
+  if(!u.has_login)return`<span class="ust warn">No login yet</span>`;
+  if(u.temp_password)return`<span class="ust tmp">Temporary password</span>${u.last_sign_in_at?`<span class="mut"> · last sign-in ${fmt(u.last_sign_in_at.slice(0,10))}</span>`:''}`;
+  return`<span class="mut">${u.last_sign_in_at?'Last sign-in '+fmt(u.last_sign_in_at.slice(0,10)):'Never signed in'}</span>`;
+}
+function usersSection(){
+  const head=stHead('Users & roles','Who can sign in to Portfolium and what each person can do.',S.um&&!S.um.err?`<button class="btn pri ibtn" data-act="uadd">${ic(ICO_PLUS)} Add user</button>`:'');
+  if(!S.um){setTimeout(umLoad,0);return head+`<div class="card empty">Loading users…</div>`}
+  if(S.um.err)return head+`<div class="card stc"><div class="banner" style="margin:0">${esc(S.um.err)}</div><div class="btns"><button class="btn sm" data-act="ureload">Try again</button></div></div>`;
+  const L=S.um.list||[],n=k=>L.filter(u=>u.role===k).length,f=S.umf||'';
+  const tab=(k,l,c)=>`<button class="itab ${f===k?'on':''}" data-act="umf" data-arg="${k}" aria-pressed="${f===k}"><span>${l} · ${c}</span></button>`;
+  return head+`<div class="itabs sttabs">${tab('','All',L.length)}${ROLES.map(r=>tab(r[0],r[1],n(r[0]))).join('')}</div>
+    <div class="tbar"><div class="tsearch">${ICO_SEARCH}<input id="umq" type="search" placeholder="Search name or email…" value="${esc(S.umq||'')}" autocomplete="off"></div></div>
+    <div id="umtbl">${umTable()}</div>
+    <div class="strc">${ROLES.map(r=>`<div class="card strcc"><b>${r[1]}</b><span class="mut">${r[2]}</span></div>`).join('')}</div>
+    <div class="stnote"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><b>New person?</b> Add them here with a role, create their login in Supabase (Authentication → Users → Add user, tick Auto Confirm), then use ••• → Set temporary password. They set their own after they sign in.</div></div>`;
+}
+function umTable(){
+  const me=myEmail(),q=(S.umq||'').trim().toLowerCase(),f=S.umf||'';
+  const L=(S.um?.list||[]).filter(u=>(!f||u.role===f)&&(!q||`${u.name||''} ${u.email}`.toLowerCase().includes(q)));
+  const ini=u=>esc(((u.name||u.email).match(/\b\w/g)||['?']).slice(0,2).join('').toUpperCase());
+  const stat=u=>!u.has_login?'<span class="stb warn">No login yet</span>':u.temp_password?'<span class="stb acc">Temporary password</span>':u.last_sign_in_at?'<span class="stb ok">Active</span>':'<span class="stb">Never signed in</span>';
+  return`<div class="ptw sttw"><table class="ptab stt utbl"><thead><tr><th>User</th><th>Role</th><th>Status</th><th>Last sign-in</th><th class="stmc"></th></tr></thead><tbody>
+  ${L.map(u=>{const self=u.email.toLowerCase()===me;return`<tr class="urow" data-email="${esc(u.email)}"><td><div class="stn"><span class="uav">${ini(u)}</span><div class="uinfo"><b>${esc(u.name||u.email)}</b>${self?' <span class="uyou">You</span>':''}${u.name?`<div class="mut ell">${esc(u.email)}</div>`:''}</div></div></td>
+    <td><select data-urole="${esc(u.email)}" aria-label="Role for ${esc(u.email)}" ${self?'disabled title="You cannot change your own role"':''}>${ROLES.map(r=>`<option value="${r[0]}" ${u.role===r[0]?'selected':''}>${r[1]}</option>`).join('')}</select></td>
+    <td>${stat(u)}</td><td class="mut nw ${u.last_sign_in_at?'':'stE'}">${u.last_sign_in_at?fmt(u.last_sign_in_at.slice(0,10)):'—'}</td>
+    <td class="stmc"><button class="rmb" data-act="urmenu" data-arg="${esc(u.email)}" aria-label="Actions for ${esc(u.email)}">•••</button></td></tr>`}).join('')||stEmpty('No users match.')}</tbody></table></div>`;
+}
+function urmClose(){S.urm=null;$('#ursm')?.remove()}
+Object.assign(A,{
+  umf:(id,k)=>{S.umf=k||'';const el=$('#umsec');if(el)el.innerHTML=usersSection()},
+  urmenu:(id,email,el)=>{if(S.urm===email)return urmClose();urmClose();S.urm=email;const u=(S.um?.list||[]).find(x=>x.email===email)||{},self=email.toLowerCase()===myEmail(),r=el.getBoundingClientRect();
+    const m=document.createElement('div');m.id='ursm';
+    m.innerHTML=`<div class="umenu-bg" data-act="urmclose"></div><div class="ursm" role="menu" style="top:${Math.min(r.bottom+4,innerHeight-130)}px;right:${Math.max(8,innerWidth-r.right)}px">
+      <button class="mi" data-act="upw" data-arg="${esc(email)}" ${u.has_login?'':'disabled'}><span class="grow"><b>Set temporary password</b><span class="mut">${u.has_login?'Their current password stops working':'Create the login in Supabase first'}</span></span></button>
+      ${self?'':`<button class="mi dangert" data-act="urm" data-arg="${esc(email)}"><span class="grow"><b>Remove access</b><span class="mut">Their ideas and comments stay</span></span></button>`}</div>`;
+    document.body.appendChild(m)},
+  urmclose:()=>urmClose()
+});
+document.addEventListener('input',e=>{if(e.target.id!=='umq')return;S.umq=e.target.value;clearTimeout(umTable.t);umTable.t=setTimeout(()=>{const t=$('#umtbl');if(t)t.innerHTML=umTable()},100)});
+addEventListener('scroll',()=>{if(S.urm)urmClose()},{passive:true});
+Object.assign(A,{
+  stgo:(id,k)=>{S.st=k;S.stq='';S.stOpen=true;try{localStorage.setItem('pf_set',k)}catch(e){}
+    if(S.tab!=='more'){S.tab='more';S.stack=[];renderAll()}else renderMain();window.scrollTo(0,0)},
+  stback:()=>{S.stOpen=false;S.stq='';renderMain();window.scrollTo(0,0)},
+  stev:(id,k)=>{S.stev=k;renderMain()}
+});
+document.addEventListener('input',e=>{if(e.target.id!=='stq'||S.tab!=='more')return;S.stq=e.target.value;clearTimeout(A.stev.t);A.stev.t=setTimeout(()=>{
+  const b=$('#stbody');if(!b)return;const k=stCur();
+  if(k==='events'){const tmp=document.createElement('div');tmp.innerHTML=stEvents();b.innerHTML=tmp.querySelector('#stbody').innerHTML}
+  else b.innerHTML=k==='suppliers'?stSuppliers():k==='families'?stFamilies():stMarkets()},120)});
+
+const genPw=()=>{const a='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=new Uint32Array(12);crypto.getRandomValues(r);const s=[...r].map(x=>a[x%a.length]).join('');return s.slice(0,4)+'-'+s.slice(4,8)+'-'+s.slice(8)};
+SHEETS.uadd=()=>({title:'Add user',body:`<form id="uaddf">
+  <div class="field"><label class="l">Email *</label><input name="email" type="email" required autocomplete="off" placeholder="name@stw-technic.com"></div>
+  <div class="field"><label class="l">Name</label><input name="name" autocomplete="off" maxlength="80"></div>
+  <label class="l">Role *</label><div class="urolepick">${ROLES.map(r=>`<label class="urp"><input type="radio" name="role" value="${r[0]}" ${r[0]==='viewer'?'checked':''}><span><b>${r[1]}</b><span class="mut">${r[2]}</span></span></label>`).join('')}</div>
+  <div class="mut" style="font-size:12.5px;margin:12px 0 4px">This gives the person access. Their login is created in Supabase → Authentication → Users → Add user (tick Auto Confirm). Then set a temporary password here.</div>
+  <div id="uerr" class="ferr"></div>
+  <button class="btn pri block">Add user</button></form>`});
+SHEETS.upw=e=>({title:'Set a temporary password',body:`<form id="upwf" data-email="${esc(e.email)}">
+  <p class="mut" style="margin-top:0">For <b>${esc(e.email)}</b>. Their current password stops working. They will be asked to set their own after they sign in.</p>
+  <div class="field"><label class="l">Temporary password</label><div class="upwr"><input name="pw" value="${genPw()}" minlength="10" required autocomplete="off" spellcheck="false"><button type="button" class="btn sm" data-act="upwcopy">Copy</button><button type="button" class="btn sm ghost" data-act="upwnew" aria-label="Make a new password">↻</button></div></div>
+  <div class="mut" style="font-size:12.5px">At least 10 characters. Give it to the person directly, not in a shared channel.</div>
+  <div id="uerr" class="ferr"></div>
+  <button class="btn pri block">Set password</button></form>`});
+DLG_FORM.push('uadd','upw');DLG_SM.push('upw');
+Object.assign(A,{
+  uadd:()=>push({type:'uadd'}),
+  upw:(id,email)=>{urmClose();push({type:'upw',email})},
+  ureload:()=>{S.um=null;const el=$('#umsec');if(el)el.innerHTML=usersSection()},
+  upwcopy:(id,arg,el)=>{const i=el.closest('form').pw;i.select();(navigator.clipboard?.writeText(i.value)||Promise.reject()).then(()=>toast('Copied'),()=>{try{document.execCommand('copy');toast('Copied')}catch(e){}})},
+  upwnew:(id,arg,el)=>{el.closest('form').pw.value=genPw()},
+  urm:async(id,email)=>{urmClose();
+    if(email.toLowerCase()===myEmail())return;
+    if(!confirm(`Remove ${email}?\n\nThey lose access to Portfolium. Their ideas and comments stay. Their login stays in Supabase until you delete it there.`))return;
+    try{await umCall('admin_remove_member',{p_email:email});toast('Removed');await umLoad()}catch(e){toast(errMsg(e))}}
+});
+document.addEventListener('change',async e=>{const t=e.target;if(!t.dataset||t.dataset.urole==null)return;
+  const em=t.dataset.urole,role=t.value;t.disabled=true;
+  try{await umCall('admin_save_member',{p_email:em,p_role:role,p_name:null});toast(`${em} is now ${ROLE_L[role].toLowerCase()}`)}catch(x){toast(errMsg(x))}
+  await umLoad()});
+document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='uaddf'&&f.id!=='upwf')return;e.preventDefault();e.stopImmediatePropagation();
+  const err=f.querySelector('#uerr'),btn=document.querySelector(`button.pri[form="${f.id}"]`)||f.querySelector('button.pri');err.textContent='';btn.disabled=true;
+  try{
+    if(f.id==='uaddf'){const fd=new FormData(f),em=fd.get('email').trim().toLowerCase();
+      if((S.um?.list||[]).some(u=>u.email.toLowerCase()===em))throw new Error('This person is already a member. Change the role in the list.');
+      await umCall('admin_save_member',{p_email:em,p_role:fd.get('role'),p_name:fd.get('name').trim()});
+      S.stack.pop();renderSheet();toast(`Added ${em}`)}
+    else{const em=f.dataset.email;await umCall('admin_set_password',{p_email:em,p_password:f.pw.value});
+      S.stack.pop();renderSheet();toast(`Temporary password set for ${em}`)}
+    await umLoad();
+  }catch(x){err.textContent=errMsg(x);btn.disabled=false}
+},true);
+
 function custPicker(id,name){
   const opts=custList().slice().sort((a,b)=>a.name.localeCompare(b.name)),other=!id&&name;
   return`<select name="customer_id" data-cust><option value="">— none / not sure —</option>${opts.map(c=>`<option value="${c.id}" ${c.id===id?'selected':''}>${esc(c.name)}</option>`).join('')}<option value="__other" ${other?'selected':''}>Other (type the name)…</option></select>
@@ -3794,6 +4592,7 @@ Object.assign(SHEETS,{
   return{title:'Idea',right:(canEditI?editBtn:editBtn.replace(/\sdata-act="[^"]*"/,'').replace('<button',`<button disabled title="${i.submitted_by===me()?'You can edit your idea while it is New or waiting on you':'Only the submitter (while New) and editors can edit this idea'}"`))+`<button class="btn ghost sm" data-act="iwatch" data-id="${i.id}">${watching?'★ Following':'☆ Follow'}</button>`,body:`
    <div class="hero"><div class="row" style="flex-wrap:wrap;gap:6px;align-items:flex-start">${iBadge(i.status)}<span>${catChip(i)}</span>${prioTag(i)}</div>
      <h2 style="margin-top:8px">${esc(i.title)}</h2><div class="mut">Submitted by ${esc(who(i.submitted_by))} · ${fmt(String(i.created_at).slice(0,10))}</div></div>
+   ${ideaNext(i,prods,devs,pm)}
    ${i.status==='needs_info'&&mine?`<div class="banner" style="margin-top:12px">The product team needs more information — reply in the comments below, then <button class="btn sm pri" data-act="ireply" data-id="${i.id}">Send back for review</button></div>`:''}
    ${i.status==='duplicate'&&i.duplicate_of?`<div class="banner" style="margin-top:12px">Merged into <a href="#" data-act="idea" data-id="${i.duplicate_of}">${esc(ideaById(i.duplicate_of)?.title||'another idea')}</a></div>`:''}
    ${i.status==='declined'&&i.decision_note?`<div class="banner" style="margin-top:12px"><b>Decision:</b> ${esc(i.decision_note)}</div>`:''}
@@ -3820,9 +4619,7 @@ Object.assign(SHEETS,{
      <div class="field"><label class="l">Decision note</label><textarea name="decision_note" placeholder="Rationale, supplier feedback summary…">${esc(i.decision_note||'')}</textarea></div>
      <button class="btn pri sm">Save PM fields</button></form>
      ${devHint?`<div class="banner" style="margin:10px 0 0">Linked roadmap work is ${devHint==='in_progress'?'in progress':'finished'} — <button class="btn sm" data-act="istatusgo" data-id="${i.id}" data-arg="${devHint}">Move to ${ISM[devHint].l}</button></div>`:''}
-     <div class="mut" style="font-size:12px;margin-top:12px">Product roadmap items</div>
-     ${devs.map(({d})=>{const p=byId('products',d.product_id);return`<div class="ev" data-act="product" data-id="${d.product_id}"><div class="grow"><b>${esc(d.title)}</b><div class="mut">${esc(p?.part_number||'')} · ${fmtMY(d.start_date)} – ${fmtMY(d.end_date)}</div></div><span class="tag">${(DEVS.find(s=>s.k===d.status)||{}).l||d.status}</span></div>`}).join('')||'<div class="mut">None yet.</div>'}
-     <button class="btn sm" data-act="idev" data-id="${i.id}" style="margin-top:8px">+ Create roadmap item from this idea</button></div>`:''}
+     </div>`:''}
    <div class="sec"><h2>Links & images</h2></div>
    <div class="card">${atts.map(a=>`<div class="att">${isImg(a)?`<a href="${esc(a.url)}" target="_blank" rel="noopener"><img src="${esc(a.url)}" alt="${esc(a.label)}" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></a>`:''}
       <a class="attl" href="${esc(a.url)}" target="_blank" rel="noopener">${a.kind==='image'?'🖼':a.kind==='document'?'📄':'🔗'} ${esc(a.label)} ↗</a><span class="mut" style="font-size:11.5px">${esc(who(a.added_by))}</span>
@@ -3891,8 +4688,14 @@ Object.assign(A,{
    if(S.mode==='demo')Demo.save(S.data);
    toast(on?'Unfollowed':'Following — you\'ll be notified of changes once notifications are on');renderSheet();
   }catch(e){toast(errMsg(e))}},
- idev(id){const i=ideaById(id);if(!i)return;const pl=(S.data.idea_links||[]).find(l=>l.idea_id===id&&l.kind==='product');
-  push({type:'form',table:'dev_items',fromIdea:id,defaults:{product_id:pl?.target_id||null,title:i.title,details:i.problem,kind:i.idea_type==='software'?'feature':'feature',status:'planned'}})},
+ idev(id){imClose();const i=ideaById(id);if(!i)return;const pl=(S.data.idea_links||[]).find(l=>l.idea_id===id&&l.kind==='product');
+  push({type:'form',table:'dev_items',fromIdea:id,defaults:{product_id:pl?.target_id||null,title:i.title,details:[i.problem,i.proposed_solution].filter(Boolean).join('\n\n'),kind:'feature',status:'planned'}})},
+ /* v2.21: new product from an approved idea (form pre-filled; on save the idea is linked to the product and moves to On roadmap) */
+ iprod(id){imClose();const i=ideaById(id);if(!i)return;const L=labelsOf(i),cat=catOf(i);
+  const category=cat==='service'?'service':L.includes('software')&&!L.includes('hardware')?'software':'controller';
+  const sup=(S.data.suppliers.find(x=>/^STW Technic/i.test(x.name))||{}).id||null;
+  push({type:'form',table:'products',fromIdeaP:id,defaults:{name:i.title,category,lifecycle:'development',markets:i.market?[i.market]:[],supplier_id:sup,currency:'USD',
+    notes:`From idea: ${i.title}${i.problem?`\n\n${i.problem}`:''}${i.proposed_solution?`\n\nProposed solution: ${i.proposed_solution}`:''}`}})},
  async iattdel(id){try{await delRow('idea_attachments',id);rerenderIdeas()}catch(e){toast(errMsg(e))}},
  async ideadel(id){if(!confirm('Delete this idea, its comments and customer opportunities? This cannot be undone.'))return;
   try{await remove('ideas',id);if(S.stack.length&&S.stack[S.stack.length-1].id===id)S.stack.pop();toast('Deleted');rerenderIdeas()}catch(e){toast(errMsg(e))}},
@@ -4155,8 +4958,10 @@ document.addEventListener('submit',async e=>{
     if(top.id)o.id=top.id;
     const oldMarket=top.table==='markets'&&top.id?byId('markets',top.id)?.name:null;
     try{const saved=await save(top.table,o);S.flash=saved?.id||null;
-      if(top.fromIdea&&saved?.id){await ideaSave('idea_links',{idea_id:top.fromIdea,kind:'dev_item',target_id:saved.id},['link',{kind:'dev_item'}]);
-        if(['new','under_review','needs_info'].includes(ideaById(top.fromIdea)?.status))await setStatus(top.fromIdea,'accepted')}
+      if((top.fromIdea||top.fromIdeaP)&&saved?.id&&!top.id){const iid=top.fromIdea||top.fromIdeaP,kind=top.fromIdea?'dev_item':'product';
+        try{await ideaSave('idea_links',{idea_id:iid,kind,target_id:saved.id},['link',{kind}]);
+          if(['new','under_review','needs_info','accepted'].includes(ideaById(iid)?.status))await setStatus(iid,'in_progress');
+          setTimeout(()=>toast(kind==='product'?'Product created and linked to the idea (now On roadmap)':'Roadmap entry added and linked to the idea (now On roadmap)'),400)}catch(e){toast(errMsg(e))}}
       if(oldMarket&&o.name&&oldMarket!==o.name)await renameMarket(oldMarket,o.name);
       if(top.table==='product_families'&&saved?.default_product_id){const dp=byId('products',saved.default_product_id);if(dp&&dp.family_id!==saved.id)await save('products',{id:dp.id,family_id:saved.id})}
       toast('Saved');S.stack.pop();renderMain();renderSheet()}catch(err){toast(errMsg(err))}
@@ -4668,8 +5473,8 @@ function devCard(x,touch){
   const p=byId('products',x.product_id),k=DEVK.find(z=>z.k===x.kind)||DEVK[0],st=x.status||'planned',ed=canEdit();
   const t0=daysUntil(x.start_date),t1=daysUntil(x.end_date),when=t0>0?'Starts '+relTxt(x.start_date):t1>=0?(t1===0?'Ends today':'Ends '+relTxt(x.end_date)):'Ended '+relTxt(x.end_date);
   let host='';if(x.link){try{host=new URL(x.link).hostname.replace(/^www\./,'')}catch(e){host=x.link}}
-  const det=(x.details||'').trim();
-  let h=`<h4><span>${esc(x.title||'Untitled')}</span><span class="dvs s-${st}">${st==='done'?'✓ ':''}${esc(DEVST[st]||st)}</span></h4>
+  const det=(x.details||'').trim(),fromI=(S.data.idea_links||[]).filter(l=>l.kind==='dev_item'&&l.target_id===x.id).map(l=>ideaById(l.idea_id)).filter(Boolean);
+  let h=`${fromI.length?`<div class="hs" style="margin:0 0 4px">From idea: <b>${esc(fromI.map(i=>i.title).join(', '))}</b></div>`:''}<h4><span>${esc(x.title||'Untitled')}</span><span class="dvs s-${st}">${st==='done'?'✓ ':''}${esc(DEVST[st]||st)}</span></h4>
     <div class="hs"><i class="dot" style="background:${k.c};width:8px;height:8px"></i> ${esc(k.l)} · ${esc(p?.part_number||'')}</div>
     <div class="tr" style="border-left:3px solid ${k.c}"><div><b style="font-size:13px">${fmt(x.start_date)} – ${fmt(x.end_date)}</b></div><div class="mut" style="font-size:12px;margin-top:2px">${devSpan(x.start_date,x.end_date)} · ${when}</div></div>`;
   if(det)h+=`<div class="hl">Details</div><div class="dvd">${esc(det.length>280?det.slice(0,280)+'…':det)}</div>`;
